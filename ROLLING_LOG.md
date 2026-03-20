@@ -1,5 +1,51 @@
 # ROLLING LOG — Arcade Assistant
 
+## 2026-03-18 (Antigravity Session — Self-Healing System Activation, Phases 0D–0H)
+
+**Net Progress**: Fully activated the dormant AI-powered self-healing launch system (Phase 4). Five sub-phases completed: Gemini proxy creation, proxy rewiring, live verification, PID tracking fix, crash detection fix, and remediation visibility. The system now autonomously detects game crashes (<10s exit), queries Gemini for a fix, applies JIT CLI flags, and logs everything to `remediation.jsonl`.
+
+**Key Wins:**
+- **Phase 0D — Gemini Proxy Edge Function**: Created `gemini-proxy` Supabase edge function mirroring the `elevenlabs-proxy`/`anthropic-proxy` pattern. Rewired `launch_remediation.py` to call the proxy instead of hitting the Gemini API directly. `GEMINI_API_KEY` now lives only in Supabase secrets.
+- **Phase 0E — Live Verification (failed → diagnosed)**: Attempted live test with Daphne game. Discovered the system was structurally sound but PID tracking silently failed.
+- **Phase 0F — PID Tracking Fix (5-break chain)**: Found 5 sequential breaks in PID propagation:
+  1. `launcher.py:_launch_direct()` discarded PID from `trap_result`
+  2. `game.py:LaunchResponse` had no `pid` field
+  3. `launcher.py:_try_launch_method()` didn't pass PID to response
+  4. `launchbox.py` relied only on unreliable `_best_effort_find_pid()`
+  5. `launchbox.py` `plugin_first` fallback path had **zero PID tracking** code
+  All 5 fixed. Also added `PYTHONUNBUFFERED=1` to `start_backend.ps1` — solved hidden output buffering issue.
+- **Phase 0G — Crash Detection Chain**: PID tracking confirmed working but `attempt_remediation()` never fired. Root cause: wrench emoji `🔧` in `logger.info()` threw `'charmap' codec can't encode character '\U0001f527'` on Windows. The exception was silently caught. Fixed by replacing emoji with ASCII `[FIX]`.
+- **Phase 0H — Remediation Visibility**: Added 13 `[GEMINI]` print statements across all code paths in `launch_remediation.py`. Created `_log_remediation_result()` function writing persistent JSONL records to `A:\.aa\logs\remediation.jsonl`. Added confidence threshold print. All JSONL writes wrapped in try/except for safety.
+- **Final Smoke Test — FULL SUCCESS**: Pac-Man launched, killed at 5s. Gemini responded with `{"fix_type": "cli_flag", "fix_value": "-verbose", "confidence": 0.6}`. Fix applied. `remediation.jsonl` created with full record.
+- **Phase 0 Cleanup**: Removed all 11 `[0G]` temporary diagnostic prints from `game_lifecycle.py`. Added "Self-Healing Launch System (Phase 4)" section to `README.md`. All 5 Python files pass `py_compile`.
+
+**Files Created:**
+- `supabase/functions/gemini-proxy/index.ts` — NEW (Supabase edge function)
+
+**Files Modified:**
+- `backend/services/launch_remediation.py` — Proxy rewire, emoji fix, [GEMINI] prints, JSONL logging
+- `backend/services/game_lifecycle.py` — Diagnostics added then removed (net: unchanged)
+- `backend/services/launcher.py` — PID propagation in MAME + Hypseus paths
+- `backend/models/game.py` — `pid: Optional[int]` field on `LaunchResponse`
+- `backend/routers/launchbox.py` — PID tracking in all 3 launch code paths
+- `start_backend.ps1` — `PYTHONUNBUFFERED=1`
+- `README.md` — Self-Healing Launch System documentation
+
+**⚠️ GOTCHAS FOR NEXT AGENT:**
+- `logger.info()` in `launch_remediation.py` and `game_lifecycle.py` is **INVISIBLE** in `backend.log`. Only `print()` with `flush=True` works. This is a Windows charmap encoding + log handler issue.
+- `remediation.jsonl` is written by the NEW `launch_remediation.py`, NOT the old `remediation.py`.
+- The `plugin_first` fallback path in `launchbox.py` (~L3430) is the ACTUAL path used for MAME games via LoRa — not `direct_only` or `forced_method`.
+- Emoji characters in `print()`/`logger` calls will crash on Windows (charmap codec). Use ASCII only.
+
+**State of Union — What's Next:**
+1. ⚡ **Test with genuinely broken game** — Daphne/Supermodel to see real remediation in action
+2. ⚡ **`DISABLE_REMEDIATION=1` env var** — Wire this kill switch into `game_lifecycle.py`
+3. 🔶 **Fix logger visibility** — Configure file handler with UTF-8 encoding for `launch_remediation` logger
+4. 🔶 **Remediation relaunch** — After JIT fix is applied, the system should auto-relaunch the game
+5. 🌱 **Fleet-wide remediation dashboard** — Surface `remediation.jsonl` data in the Doc panel
+
+---
+
 ## 2026-03-16 LATE (Antigravity Session — Dewey Chat & News Voice Fix)
 
 **Net Progress**: Fixed Dewey's main chat (400/500 errors from calling anthropic-proxy directly) by migrating to Gemini. Fixed Gaming News chat echo (ref-based guard replaces slow state guard). Added TTS voice output to News Chat via `/api/voice/tts` with Dewey's voice ID. Changed News Chat mic from auto-send to push-to-talk (user reviews transcript before sending).
@@ -712,3 +758,33 @@ def get_voice_service() -> VoiceService:
 - Fine-tune hotspot overlay positions per controller
 - ScoreKeeper Sam live validation (carried forward)
 - Daphne/Hypseus live test (carried forward)
+
+---
+
+## 2026-03-20 � JobForge Phase 1: Multi-AI API Foundation + Voice Fixes
+
+**Session:** March 19-20 Night Sprint
+**Project:** JobForge (District Manager Application ? AI Career Command Center)
+
+**Achieved:**
+- Integrated 5-model AI stack: Gemini (chat), Grok (job search), Claude (resume authoring), GPT (standby), ElevenLabs (TTS)
+- Added `callGrok()`, `callClaude()`, `callGPT()` API helpers with role-specific system prompts
+- Settings UI expanded with 4 API key fields + AI Stack Status panel (green/red dots)
+- Grok wired to Market Insight + new Job Search panel on Dashboard with pipeline integration
+- Claude wired to resume bullet/summary/STAR generation with Gemini fallback
+- Fixed Gemini model deprecation (flash-lite ? 2.5-flash)
+- Fixed mic permission loop (getUserMedia + continuous mode, no stop/start)
+- Switched TTS to ElevenLabs turbo-v2.5 for low latency
+- Added `aiIsSpeaking` mic-mute flag to prevent TTS feedback loops
+- Removed voice auto-send � dictation-only, user presses Send
+- Resume Interview: added processing lock, live data card sidebar
+- Interview Coach: added text input + send button + reset interview
+- app.js grew from ~1600 to ~2140 lines
+- README.md rewritten with full platform documentation
+
+**Open:**
+- Live-test Grok search, Claude resume authoring, GPT matcher
+- Test Interview Coach voice flow end-to-end
+- Add more interview variety (leadership, sales, customer service)
+- Wire GPT to a specific role
+- Polish resume interview flow
