@@ -549,10 +549,38 @@ class GameLauncher:
         except Exception:
             teknoparrot_exists = False
 
+        # Check if Supermodel exists (for direct Sega Model 3 launch)
+        supermodel_exists = False
+        try:
+            from backend.constants.a_drive_paths import EmulatorPaths
+            supermodel_exists = EmulatorPaths.supermodel().exists()
+        except Exception:
+            supermodel_exists = False
+
+        # Check if Model 2 exists
+        model2_exists = False
+        try:
+            from backend.constants.a_drive_paths import EmulatorPaths
+            model2_exists = EmulatorPaths.model2().exists()
+        except Exception:
+            model2_exists = False
+
+        # Check if Demul exists
+        demul_exists = False
+        try:
+            from backend.constants.a_drive_paths import EmulatorPaths
+            demul_exists = EmulatorPaths.demul().exists()
+        except Exception:
+            demul_exists = False
+
         # Direct launch is healthy if enabled AND (any emulator exists)
         self._direct_health_cache = enabled and (
-            mame_exists or ra_exists or redream_exists or pcsx2_exists or rpcs3_exists or teknoparrot_exists
+            mame_exists or ra_exists or redream_exists or pcsx2_exists or rpcs3_exists or teknoparrot_exists or
+            supermodel_exists or model2_exists or demul_exists
         )
+        if not self._direct_health_cache:
+            logger.warning("[DIRECT] health check FAILED: enabled=%s, mame=%s, ra=%s, redream=%s, pcsx2=%s, rpcs3=%s, tp=%s, supermodel=%s, model2=%s, demul=%s",
+                           enabled, mame_exists, ra_exists, redream_exists, pcsx2_exists, rpcs3_exists, teknoparrot_exists, supermodel_exists, model2_exists, demul_exists)
         self._direct_health_time = now
         return bool(self._direct_health_cache)
 
