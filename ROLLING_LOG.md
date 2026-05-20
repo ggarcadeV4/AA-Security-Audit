@@ -1,4 +1,26 @@
-# ROLLING LOG — Arcade Assistant
+﻿# ROLLING LOG
+
+## 2026-05-20 (Antigravity Session - Google Account Audit & Skill Creation)
+
+**Net Progress**: Created google-account-manager global skill for automated Google account health checks. Performed live browser audit of Developer Program Premium benefits, learning, and projects pages. Corrected knowledge base - monthly credit is $45/month (not $100/month as user believed). Updated Google-API-Credits-Knowledge-Base.md with live-verified data.
+
+**Key Wins:**
+- **google-account-manager.md Skill** - NEW. Global skill. Automates monthly credit checks, subscription audits, certification bonus tracking. Includes built-in /browser reminder guard.
+- **Live Browser Audit** - Verified Developer Program Premium is active (shows Premium plan - no grandfathered label in UI). Confirmed $45/month Gen AI and Cloud credits. March 26: $27.89 remaining. April 26: $45.00 remaining.
+- **$100 vs $45 Correction** - User believed they received $100/month. Confirmed via live page: its $45/month from Dev Program Premium. The $100/month is only via consumer Google AI Ultra ($249.99/month plan), which user does NOT have.
+- **Certification Bonus Status** - $500 bonus LOCKED. Requires: (1) stay subscribed until Sep 23, 2026, (2) complete a Google Cloud certification exam. Free voucher ($200 value) also locked until Sep 23, 2026.
+- **14 Projects Inventoried** - Including G and G Arcade Assistant (Firebase), arcade-companion-ai, QuantaCab Pricing API, and others.
+- **Knowledge Base Updated** - Added live verification notes and credit balances to docs/Google-API-Credits-Knowledge-Base.md.
+
+**State of Union - Whats Next:**
+1. Verify $1,000 credit balance on Firebase Payment billing account via Cloud Console
+2. Decide cert exam timing - pay now vs wait for free voucher in September
+3. Start cert prep - use 100 Skills credits/month at cloudskillsboost.google
+4. Monitor July 7 - AI Ultra Access to AI Expanded Access transition
+5. Schedule monthly audit - run google-account-manager skill on 1st of each month
+
+---
+ — Arcade Assistant
 
 ## 2026-03-18 (Antigravity Session — Self-Healing System Activation, Phases 0D–0H)
 
@@ -761,7 +783,7 @@ def get_voice_service() -> VoiceService:
 
 ---
 
-## 2026-03-20 � JobForge Phase 1: Multi-AI API Foundation + Voice Fixes
+## 2026-03-20 � JobForge Phase 1: Multi-AI API Foundation + Voice Fixes
 
 **Session:** March 19-20 Night Sprint
 **Project:** JobForge (District Manager Application ? AI Career Command Center)
@@ -776,7 +798,7 @@ def get_voice_service() -> VoiceService:
 - Fixed mic permission loop (getUserMedia + continuous mode, no stop/start)
 - Switched TTS to ElevenLabs turbo-v2.5 for low latency
 - Added `aiIsSpeaking` mic-mute flag to prevent TTS feedback loops
-- Removed voice auto-send � dictation-only, user presses Send
+- Removed voice auto-send � dictation-only, user presses Send
 - Resume Interview: added processing lock, live data card sidebar
 - Interview Coach: added text input + send button + reset interview
 - app.js grew from ~1600 to ~2140 lines
