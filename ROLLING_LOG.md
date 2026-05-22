@@ -1,4 +1,45 @@
-﻿# ROLLING LOG
+# ROLLING LOG
+
+## 2026-05-22 (Antigravity Session — Browser Automation Breakthrough)
+
+**Net Progress**: Built a complete visible browser automation system from scratch. Agent can now launch a maximized Chrome window, navigate websites, click/type/scroll, take screenshots (viewable inline in chat), and persist login sessions across restarts. Google signed in as Gregory Ferguson. This unlocks the agent's ability to visually interact with the web — Supabase dashboards, site testing, service management, and tutorial/walkthrough capabilities.
+
+**Key Wins:**
+- **`browser-control.js`** — NEW. Standalone CLI for agent-controlled visible Chrome. Commands: `launch`, `navigate`, `screenshot`, `click`, `type`, `scroll`, `text`, `eval`, `close`. Uses WebSocket endpoint file for browser reconnection between commands.
+- **Persistent Chrome Profile** — `userDataDir` points to `tools/browser-mcp/chrome-profile/`. User signs in ONCE, cookies/sessions survive forever across browser restarts. Google auth confirmed persistent.
+- **CDP Window Maximization** — Fixed quarter-screen Chrome window. Now uses `Browser.setWindowBounds` via Chrome DevTools Protocol to force maximize after launch.
+- **`browser-manager.js` Updated** — Changed `headless: "new"` → `headless: false`, viewport to `null`, window to `--start-maximized`. Custom browser-mcp server also benefits from these changes.
+- **Security** — `.gitignore` added for `chrome-profile/`, `screenshots/`, `.browser-ws-endpoint`. Profile data never touches GitHub.
+- **Smoke Tests Passed** — Navigated ggarcadeai.com (full site rendered), Supabase dashboard (loaded, logged in), Google (typed search, autocomplete appeared, reCAPTCHA expected). Screenshots captured and displayed inline.
+- **Architecture Pattern Discovered** — Agent → Terminal Command → Node.js CLI → Puppeteer → Visible Chrome. Bypasses the MCP tool invocation gap entirely.
+
+**Files Created:**
+- `tools/browser-mcp/browser-control.js` — NEW (agent browser control CLI, ~200 lines)
+- `tools/browser-mcp/.gitignore` — NEW (protects chrome-profile, screenshots, ws endpoint)
+- `tools/browser-mcp/chrome-profile/` — NEW (persistent Chrome profile dir, Google signed in)
+- `tools/browser-mcp/screenshots/` — NEW (screenshot storage)
+- `logs/2026-05-22.md` — NEW (detailed session log)
+
+**Files Modified:**
+- `tools/browser-mcp/browser-manager.js` — MODIFIED (headless→visible, maximized, null viewport)
+
+**⚠️ CRITICAL NOTES FOR NEXT AGENT — READ BEFORE DOING ANYTHING:**
+
+1. **Google is signed in** in the persistent chrome-profile as Gregory Ferguson (gregferguson@gandgarcade.net). DO NOT clear or delete `tools/browser-mcp/chrome-profile/`.
+2. **Browser is CLOSED** — run `node tools/browser-mcp/browser-control.js launch` to start it.
+3. **Profile persists** — no need to re-sign into Google. Just launch and go.
+4. **Google Search triggers CAPTCHA** — Puppeteer fingerprint detected. Not an issue for Supabase, GitHub, or other services.
+5. **Cannot use user's main Chrome profile** — Chrome locks profiles to one instance. That's why we have the separate `chrome-profile/`.
+6. **MCP tool gap** — Even though `browser-mcp` and `chrome-devtools` are in `mcp_config.json`, the agent has no `invoke_mcp` function. The CLI workaround via terminal commands is the solution.
+7. **User needs to sign into more services** — Supabase (might auto-SSO via Google), GitHub, and potentially others. Navigate to login pages, let user click through auth manually.
+
+**State of Union — What's Next:**
+1. ⚡ **Complete service sign-ins** — Supabase, GitHub, any others user needs
+2. ⚡ **Test Supabase dashboard interaction** — Navigate, read data, take screenshots
+3. 🔶 **Explore browser capabilities** — Site testing, visual QA on ggarcadeai.com, tutorial walkthroughs
+4. 🌱 **Consider NotebookLM upload** — Upload session findings as source to Master Project Log notebook
+
+---
 
 ## 2026-05-20 (Antigravity Session - Google Account Audit & Skill Creation)
 

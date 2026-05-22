@@ -1,0 +1,4 @@
+chrome-profile/
+screenshots/
+.browser-ws-endpoint
+node_modules/
