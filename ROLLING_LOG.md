@@ -26,14 +26,25 @@
 - Live evidence table from user testing included
 - No-emoji and human-readability constraints added
 
+### Claude Code Fix Execution (same session)
+- Handed off 4-bug prompt to Claude Code — all 4 fixes executed cleanly
+- `664cfa2` encoder_detector.py: PactoTech identity now requires descriptor keyword match; non-PactoTech XInput devices get `Generic_XInput` with real descriptor name
+- `30cda74` device_scanner.py: Stopped fabricating VID/PID from name; classify by real product name (8BitDo->gamepad, Brook/PactoTech->encoder)
+- `ffc9f66` input_profile_generator.py: Added `EIGHTBITDO_CANONICAL` + `BROOK_UFB_CANONICAL` + `select_canonical_for_device()`
+- `0524d7f` console_wizard.py: Response surfaces corrected manufacturer, role, and selected layout
+- Updated test `test_single_xinput_interface_is_generic_not_pactotech` — 29/29 tests pass
+- All plain ASCII, no emojis in code, all docstrings preserved
+
 **Commits (all pushed to codex/2026-04-23-baseline):**
-- `8c329e9` Phase 1: GET /devices endpoint
-- `a5374fc` Phase 2A: Input profile generator + bulk route
-- `1915ef6` Phase 2B: Dolphin/Cemu auto-configure endpoints
-- `1d0b3ea` Phase 2C: Frontend UI (AutoConfigureSection)
+- Antigravity: `8c329e9`, `a5374fc`, `1915ef6`, `1d0b3ea` (auto-configure system)
+- Claude Code: `664cfa2`, `30cda74`, `ffc9f66`, `0524d7f` (detection fix)
+
+**Known Future Item:** `encoder_board_registry` can still topology-promote multi-interface Brook/8BitDo to PactoTech via registry data (not code). Fix is a registry-data change if it becomes an issue.
+
+**Workflow Note for Next Session:** Grok should be integrated as a coding partner to conserve Antigravity's context window. Use Grok for targeted file edits and boilerplate; Antigravity for architecture, planning, and review.
 
 **State of Union — What's Next:**
-1. Paste Claude Code prompt -> fix device misclassification (4 files)
+1. Retest with 8BitDo — verify Configurator card now shows correct device name
 2. Backend RLS security pass
 3. Diagnostic Mode (Vicky, Chuck, LEDBlinky, Doc)
 4. YouTube Content Tracker (Electron app)
