@@ -1,5 +1,61 @@
 # ROLLING LOG
 
+## 2026-05-25 LATE (Antigravity Session — Phase 2b: Full Write Capability, 17 Emulators)
+
+**Net Progress**: Expanded full write capability (targeted config patching) to **17 emulators** across Controller Chuck (6 arcade) and Controller Wizard (11 console/handheld). Architecture uses **Option B** — domain classifications stay unchanged while `wizard_config_writer.py` has its own independent gate. Existing pipeline stays conservative; new surgical patch routes can fix any key/value. Resolved all 3 Claude Code audit findings. Both panels fully wired end-to-end.
+
+**Key Wins:**
+
+### Phase 2b-A: Chuck Write Expansion ✅
+- All 6 Chuck arcade emulators upgraded to `write_support=True`
+- `chuck_config_writer.py` safety service: backup-before-write, auto-rollback, post-write validation, newline injection rejection
+- `ControllerChuckPanel.jsx` wired with `handleApplyConfigPatch` / `handleRestoreConfig` to all 6 lanes
+
+### Phase 2b-B: Wizard Write Expansion ✅
+- 11 Wizard console/handheld emulators upgraded (flycast_dreamcast excluded: audit-only fallback)
+- `wizard_config_writer.py` (NEW): Independent safety service mirroring Chuck architecture
+- `STRUCTURED_ROUTE_DOMAINS = {"dolphin", "cemu"}` — generic route refuses these; must use structured apply routes
+- Generic POST routes added to `console_wizard.py`
+- 8 lane JSX components upgraded with `onApply`/`onRestore` props
+- `ConsoleWizardPanel.jsx` + `DashboardTab.jsx` fully wired
+
+### Audit Findings Resolved ✅
+- **Finding 1 (HIGH)**: 31 backend canary assertions updated from `{"retroarch"}` to 11-domain set
+- **Finding 2 (MEDIUM)**: `STRUCTURED_ROUTE_DOMAINS` exclusion gate for Dolphin/Cemu
+- **Finding 3 (LOW)**: Stale docstring in `controller_chuck_domains.py`
+
+### Architecture Decisions Documented
+- **Option B**: Surgical patch, no blast radius — classifications stay, new writer gates independently
+- **Production AI Agent**: Gemini (Google Ultra plan, ~$1,100 API credits, scales with Golden Drive duplication). Grok is NOT on-cabinet.
+- **Model config in Supabase**: Cloud-configurable, no physical access needed for model swaps
+- **Persona silos confirmed intact**: 8 personas across 8 routers, unchanged by tonight's work
+
+**Tests:**
+- Frontend: 179/179 pass | Backend domain: 19/19 | Backend canary: 21/21 | Critical suite: 66/66
+
+**Commits (local, not pushed — PAT expired):**
+- `95015b4` Phase 2b-B: Wizard write expansion
+- `40b082f` Frontend dist rebuild
+- `2969f7d` Audit findings fix
+- `fffe04f` Wizard panel wiring
+
+**⚠️ CRITICAL NOTES FOR NEXT AGENT:**
+1. **GitHub PAT expired** — "Antigravity Push v2" PAT needs rotation. 4+ local commits unpushed.
+2. **Production AI is Gemini** — NOT Grok. Credits scale with Golden Drive duplication.
+3. **Option B architecture** — Don't change domain classifications. `wizard_config_writer.py` gates independently.
+4. **Flycast Dreamcast is audit-only** — Redream is primary. Don't add flycast_dreamcast to write sets.
+5. **Dolphin/Cemu require structured routes** — Generic patch endpoint refuses them by design.
+
+**State of Union — What's Next:**
+1. 🔴 **GitHub PAT rotation + push** — Critical blocker for remote backup
+2. 🟡 **Boot test** — User will boot after docs pass
+3. 🟡 **Path hardening** — `.resolve()` for path confinement in writers
+4. 🟡 **Backend RLS security pass** — ~20 permissive policies
+5. 🟢 **Diagnostic Mode** — Vicky, Chuck, LEDBlinky, Doc
+6. 🟢 **YouTube Content Tracker** — Electron app (Pattern A)
+
+---
+
 ## 2026-05-25 (Antigravity Session — GG Arcade Suite: All 9 Moves Complete + Monorepo)
 
 **Net Progress**: Completed Moves 8 and 9 of the GG Arcade Suite plan, knocked out all quick wins, created the `ggarcadeV4/GG-Arcade-Suite` GitHub monorepo, deployed 5 AI assistant views to Supabase, and validated Gemini CLI as a subordinate agent. The suite architecture plan is fully executed.
