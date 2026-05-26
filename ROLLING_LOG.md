@@ -1,5 +1,68 @@
 # ROLLING LOG
 
+## 2026-05-26 (Antigravity Session — Credits Audit, Site Migration Pipeline, FBNeo Guide)
+
+**Session:** May 25-26 Late Night (1:00 AM – 3:16 AM EDT)
+**Project:** G&G Arcade Community Hub (gandgarcade.net) + Account Management
+
+**Net Progress**: Audited all Google Cloud/Developer Program credits. Mapped full site architecture for both gandgarcade.net (Community Hub, WordPress/Manus) and ggarcadeai.com (Sales Funnel, React). Established the emulation guide migration pipeline: deep research → agent formatting → Manus deployment. Proved WordPress REST API CRUD access. Audited all 21 emulation guides (19 complete, 2 remaining). Submitted FBNeo guide to Manus for implementation on gandgarcade.net.
+
+**Key Wins:**
+
+### Financial Audit ✅
+- $1,000 Google Cloud API credit confirmed intact (valid through May 2027)
+- $500 Developer Program bonus ($45/month) — May 2026 allocation assigned
+- Audit uploaded to NotebookLM ("GG Arcade Account and Credits Management")
+
+### Site Architecture Mapping ✅
+- **gandgarcade.net** = Community Hub (WordPress on Hostinger, deployed via Manus)
+  - Staging: lightslategray-cheetah-226982.hostingersite.com
+  - Theme: Twenty Twenty-Five | WP REST API: Full CRUD confirmed
+- **ggarcadeai.com** = Sales Funnel (React app with hardcoded guide components)
+- Migration direction: guides move FROM ggarcadeai.com TO gandgarcade.net
+- 301 redirects planned: ggarcadeai.com/emulation-guides/* → gandgarcade.net/emulation/*
+
+### Emulation Guide Audit ✅
+- Automated audit of all 21 guide pages on ggarcadeai.com
+- 19 complete | 2 remaining: **FBNeo**, **RPCS3**
+
+### Guide Pipeline Established ✅
+- Workflow: User deep research (Gemini Ultra + NotebookLM) → Agent formats → Manus deploys
+- Manus has `gandgarcade-guide-builder` skill for gandgarcade.net
+- WP REST API useful for staging but Manus required for live deployment
+- ~200 Manus credits per guide submission
+
+### FBNeo Guide Submitted ✅
+- Received complete deep research from user (~22KB markdown)
+- Formatted, attached as file, submitted to Manus via browser automation
+- Manus confirmed receipt, building at /emulation/fbneo
+- User also submitted directly as backup
+
+### Manus Account ✅
+- Verified: v1.6 Lite, ~4,544 credits remaining (was 4,744)
+- Projects: gandgarcade.net, ggarcadeai.com, Griffin Operations, Griffin Dev, Griffin Social
+
+**Credits Status:**
+- Google Cloud API: $1,000 (valid May 2027)
+- Developer Program: $500 ($45/month, requires subscription through Sep 2026)
+- Manus: ~4,544 credits
+
+**⚠️ CRITICAL NOTES FOR NEXT AGENT:**
+1. **gandgarcade.net is served through Manus** — not directly from WordPress. Publishing content via WP REST API won't make it live; Manus must build/deploy.
+2. **ggarcadeai.com guides are React components** (e.g., FBNeoGuide.tsx) — not CMS content. Migration means recreating on gandgarcade.net, not copying.
+3. **July 7 deadline** — Ultra access downgrades to Gemini Enterprise. Maximize usage before then.
+4. **Browser session active** — Hostinger, Manus, Google Admin, NotebookLM all authenticated.
+5. **fix-device-detection-misclassification.md** — Open prompt in editor, untouched this session.
+
+**State of Union — What's Next:**
+1. 🔴 **Verify FBNeo guide is live** at gandgarcade.net/emulation/fbneo
+2. 🔴 **RPCS3 guide** — second of two remaining guides to complete migration
+3. 🟡 **301 redirects** — ggarcadeai.com → gandgarcade.net (after all guides migrated)
+4. 🟡 **fix-device-detection-misclassification.md** — Arcade Assistant bug fix prompt
+5. 🟢 **Maximize Ultra access** — 1-2 guides per session before July 7
+
+---
+
 ## 2026-05-25 LATE-2 (Antigravity Session — Auto-Detect, Auto-Configure, Detection Bug Discovery)
 
 **Net Progress**: Built complete auto-detect and auto-configure system for Console Wizard (4 commits). Device scanner bridge, profile generator for 9 emulators, Dolphin/Cemu individual routes, frontend UI with 3 buttons. User tested with 8BitDo Ultimate Wireless Controller — device pill correct ("Ultimate Wireless Controller"), but Configurator and Chuck AI wrong ("Xbox 360 Controller" / "PactoTech"). Root cause: encoder_detector.py assumes ALL VID 045E devices are PactoTech. Claude Code prompt created with exact fixes.
