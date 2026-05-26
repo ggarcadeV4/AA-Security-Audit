@@ -1,0 +1,28 @@
+{
+  "query": "SELECT id, title, slug, DATE(createdAt) as date FROM blog_posts ORDER BY createdAt DESC;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3Zjrhm9wQQzAHNX.f087010dd964 --database gqVDaKHQH8RwSun5HVyNAy --execute SELECT id, title, slug, DATE(createdAt) as date FROM blog_posts ORDER BY createdAt DESC;",
+  "rows": [
+    {
+      "id": "60002",
+      "title": "The Future of Retro Gaming: Smart Arcade Cabinets and Adaptive Technology",
+      "slug": "future-retro-gaming-smart-arcade-cabinets",
+      "date": "2026-01-25"
+    },
+    {
+      "id": "60001",
+      "title": "Inside Arcade Assistant: Meet the 9 AI Personalities Behind Every G&G Cabinet",
+      "slug": "inside-arcade-assistant-9-ai-personalities",
+      "date": "2026-01-25"
+    },
+    {
+      "id": "1",
+      "title": "The Battle for Gaming Rights: How Corporate Control Is Undermining Arcadia's Golden Age",
+      "slug": "battle-for-gaming-rights-corporate-control",
+      "date": "2026-01-23"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\ttitle\tslug\tdate\n60002\tThe Future of Retro Gaming: Smart Arcade Cabinets and Adaptive Technology\tfuture-retro-gaming-smart-arcade-cabinets\t2026-01-25\n60001\tInside Arcade Assistant: Meet the 9 AI Personalities Behind Every G&G Cabinet\tinside-arcade-assistant-9-ai-personalities\t2026-01-25\n1\tThe Battle for Gaming Rights: How Corporate Control Is Undermining Arcadia's Golden Age\tbattle-for-gaming-rights-corporate-control\t2026-01-23\n",
+  "stderr": "",
+  "execution_time_ms": 61
+}

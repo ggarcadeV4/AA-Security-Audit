@@ -1,0 +1,130 @@
+{
+  "query": "\nSELECT * FROM guide_downloads ORDER BY downloadedAt DESC LIMIT 20;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3Zjrhm9wQQzAHNX.f087010dd964 --database gqVDaKHQH8RwSun5HVyNAy --execute \nSELECT * FROM guide_downloads ORDER BY downloadedAt DESC LIMIT 20;\n",
+  "rows": [
+    {
+      "id": "60007",
+      "email": "test-1772819005383@example.com",
+      "name": "Second Download",
+      "downloadedAt": "2026-03-06 17:43:25"
+    },
+    {
+      "id": "60006",
+      "email": "test-1772819005383@example.com",
+      "name": "First Download",
+      "downloadedAt": "2026-03-06 17:43:25"
+    },
+    {
+      "id": "60005",
+      "email": "test-1772819005275@example.com",
+      "name": "NULL",
+      "downloadedAt": "2026-03-06 17:43:25"
+    },
+    {
+      "id": "60004",
+      "email": "test-1772819005162@example.com",
+      "name": "Test User",
+      "downloadedAt": "2026-03-06 17:43:25"
+    },
+    {
+      "id": "60002",
+      "email": "john@example.com",
+      "name": "John Doe",
+      "downloadedAt": "2026-03-06 17:43:24"
+    },
+    {
+      "id": "60001",
+      "email": "test@example.com",
+      "name": "NULL",
+      "downloadedAt": "2026-03-06 17:43:24"
+    },
+    {
+      "id": "60003",
+      "email": "test@example.com",
+      "name": "Jo",
+      "downloadedAt": "2026-03-06 17:43:24"
+    },
+    {
+      "id": "30001",
+      "email": "gregferguson@gandgarcade.net",
+      "name": "Gregory Ferguson",
+      "downloadedAt": "2026-01-27 03:21:39"
+    },
+    {
+      "id": "20",
+      "email": "test-1769476568013@example.com",
+      "name": "First Download",
+      "downloadedAt": "2026-01-27 01:16:08"
+    },
+    {
+      "id": "21",
+      "email": "test-1769476568013@example.com",
+      "name": "Second Download",
+      "downloadedAt": "2026-01-27 01:16:08"
+    },
+    {
+      "id": "18",
+      "email": "test-1769476567806@example.com",
+      "name": "Test User",
+      "downloadedAt": "2026-01-27 01:16:07"
+    },
+    {
+      "id": "17",
+      "email": "test@example.com",
+      "name": "Jo",
+      "downloadedAt": "2026-01-27 01:16:07"
+    },
+    {
+      "id": "15",
+      "email": "test@example.com",
+      "name": "NULL",
+      "downloadedAt": "2026-01-27 01:16:07"
+    },
+    {
+      "id": "16",
+      "email": "john@example.com",
+      "name": "John Doe",
+      "downloadedAt": "2026-01-27 01:16:07"
+    },
+    {
+      "id": "19",
+      "email": "test-1769476567910@example.com",
+      "name": "NULL",
+      "downloadedAt": "2026-01-27 01:16:07"
+    },
+    {
+      "id": "11",
+      "email": "test-1769476517622@example.com",
+      "name": "Test User",
+      "downloadedAt": "2026-01-27 01:15:17"
+    },
+    {
+      "id": "8",
+      "email": "test@example.com",
+      "name": "NULL",
+      "downloadedAt": "2026-01-27 01:15:17"
+    },
+    {
+      "id": "12",
+      "email": "test-1769476517731@example.com",
+      "name": "NULL",
+      "downloadedAt": "2026-01-27 01:15:17"
+    },
+    {
+      "id": "10",
+      "email": "test@example.com",
+      "name": "Jo",
+      "downloadedAt": "2026-01-27 01:15:17"
+    },
+    {
+      "id": "9",
+      "email": "john@example.com",
+      "name": "John Doe",
+      "downloadedAt": "2026-01-27 01:15:17"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\temail\tname\tdownloadedAt\n60007\ttest-1772819005383@example.com\tSecond Download\t2026-03-06 17:43:25\n60006\ttest-1772819005383@example.com\tFirst Download\t2026-03-06 17:43:25\n60005\ttest-1772819005275@example.com\tNULL\t2026-03-06 17:43:25\n60004\ttest-1772819005162@example.com\tTest User\t2026-03-06 17:43:25\n60002\tjohn@example.com\tJohn Doe\t2026-03-06 17:43:24\n60001\ttest@example.com\tNULL\t2026-03-06 17:43:24\n60003\ttest@example.com\tJo\t2026-03-06 17:43:24\n30001\tgregferguson@gandgarcade.net\tGregory Ferguson\t2026-01-27 03:21:39\n20\ttest-1769476568013@example.com\tFirst Download\t2026-01-27 01:16:08\n21\ttest-1769476568013@example.com\tSecond Download\t2026-01-27 01:16:08\n18\ttest-1769476567806@example.com\tTest User\t2026-01-27 01:16:07\n17\ttest@example.com\tJo\t2026-01-27 01:16:07\n15\ttest@example.com\tNULL\t2026-01-27 01:16:07\n16\tjohn@example.com\tJohn Doe\t2026-01-27 01:16:07\n19\ttest-1769476567910@example.com\tNULL\t2026-01-27 01:16:07\n11\ttest-1769476517622@example.com\tTest User\t2026-01-27 01:15:17\n8\ttest@example.com\tNULL\t2026-01-27 01:15:17\n12\ttest-1769476517731@example.com\tNULL\t2026-01-27 01:15:17\n10\ttest@example.com\tJo\t2026-01-27 01:15:17\n9\tjohn@example.com\tJohn Doe\t2026-01-27 01:15:17\n",
+  "stderr": "",
+  "execution_time_ms": 357
+}

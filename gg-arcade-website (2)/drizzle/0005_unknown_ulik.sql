@@ -1,0 +1,22 @@
+CREATE TABLE `saved_designs` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`designId` varchar(8) NOT NULL,
+	`cabinetType` enum('2-player','4-player') NOT NULL,
+	`hasComputer` boolean NOT NULL,
+	`buttonType` enum('standard','led') NOT NULL,
+	`hasCustomArtwork` boolean NOT NULL DEFAULT false,
+	`hasLightGuns` boolean NOT NULL DEFAULT false,
+	`hasRgbTrackball` boolean NOT NULL DEFAULT false,
+	`bodyColor` varchar(50),
+	`trimColor` varchar(50),
+	`buttonColors` text,
+	`sidePanelGraphic` varchar(255),
+	`controlPanelOverlay` varchar(255),
+	`basePrice` decimal(10,2) NOT NULL,
+	`totalPrice` decimal(10,2) NOT NULL,
+	`artworkNotes` text,
+	`viewCount` int NOT NULL DEFAULT 0,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	CONSTRAINT `saved_designs_id` PRIMARY KEY(`id`),
+	CONSTRAINT `saved_designs_designId_unique` UNIQUE(`designId`)
+);

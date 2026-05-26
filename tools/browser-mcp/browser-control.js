@@ -45,7 +45,10 @@ async function getOrLaunchBrowser() {
       "--disable-setuid-sandbox",
       "--disable-dev-shm-usage",
       "--start-maximized",
+      "--disable-blink-features=AutomationControlled",
+      "--disable-infobars",
     ],
+    ignoreDefaultArgs: ["--enable-automation"],
     defaultViewport: null,
   });
 
@@ -69,8 +72,13 @@ async function getOrLaunchBrowser() {
   }
 
   await page.setUserAgent(
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36"
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36"
   );
+
+  // Remove webdriver flag to avoid bot detection
+  await page.evaluateOnNewDocument(() => {
+    Object.defineProperty(navigator, 'webdriver', { get: () => undefined });
+  });
 
   return { browser, page, isNew: true };
 }
@@ -91,6 +99,11 @@ Commands:
   scroll <up|down> [pixels]  Scroll the page
   text [selector]            Get text content of page or element
   eval <script>              Run JavaScript in the page
+  status                     Check browser status and active sessions
+  url                        Print the current page URL and title
+  back                       Navigate back
+  forward                    Navigate forward
+  reload                     Reload the current page
   close                      Close the browser
     `);
     return;
@@ -183,6 +196,63 @@ Commands:
         if (!script) { console.error("Usage: eval <javascript>"); break; }
         const result = await page.evaluate(`(async () => { ${script} })()`);
         console.log(JSON.stringify(result, null, 2));
+        break;
+      }
+
+      case "status": {
+        const currentUrl = page.url();
+        const title = await page.title();
+        console.log(`Browser Status:`);
+        console.log(`  URL: ${currentUrl}`);
+        console.log(`  Title: ${title}`);
+        // Get all cookies and group by domain
+        const client = await page.createCDPSession();
+        const { cookies } = await client.send("Network.getAllCookies");
+        const domains = {};
+        for (const cookie of cookies) {
+          const d = cookie.domain.replace(/^\./, "");
+          domains[d] = (domains[d] || 0) + 1;
+        }
+        const sorted = Object.entries(domains).sort((a, b) => b[1] - a[1]);
+        console.log(`  Active sessions (${cookies.length} cookies across ${sorted.length} domains):`);
+        // Highlight key business services
+        const KEY_SERVICES = [
+          "google.com", "supabase.com", "github.com", "hostinger.com",
+          "manus.im", "elevenlabs.io", "firebase.google.com",
+          "console.cloud.google.com", "aistudio.google.com"
+        ];
+        for (const [domain, count] of sorted) {
+          const isKey = KEY_SERVICES.some(s => domain.includes(s.replace(/\..+$/, "")));
+          const marker = isKey ? " ★" : "";
+          console.log(`    ${domain}: ${count} cookies${marker}`);
+        }
+        await client.detach();
+        break;
+      }
+
+      case "url": {
+        const currentUrl = page.url();
+        const title = await page.title();
+        console.log(`URL: ${currentUrl}`);
+        console.log(`Title: ${title}`);
+        break;
+      }
+
+      case "back": {
+        await page.goBack({ waitUntil: "networkidle2", timeout: 15000 });
+        console.log(`Navigated back. Now at: ${page.url()}`);
+        break;
+      }
+
+      case "forward": {
+        await page.goForward({ waitUntil: "networkidle2", timeout: 15000 });
+        console.log(`Navigated forward. Now at: ${page.url()}`);
+        break;
+      }
+
+      case "reload": {
+        await page.reload({ waitUntil: "networkidle2", timeout: 30000 });
+        console.log(`Page reloaded. URL: ${page.url()}`);
         break;
       }
 

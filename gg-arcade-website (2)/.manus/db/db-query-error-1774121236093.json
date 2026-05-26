@@ -1,0 +1,14 @@
+{
+  "query": "\nSELECT actionType, COUNT(*) as count, MAX(createdAt) as last_seen\nFROM lead_activities\nGROUP BY actionType\nORDER BY count DESC;\n\nSELECT post_slug, platform, COUNT(*) as shares, MAX(shared_at) as last_share\nFROM share_analytics\nGROUP BY post_slug, platform\nORDER BY shares DESC\nLIMIT 20;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3Zjrhm9wQQzAHNX.f087010dd964 --database gqVDaKHQH8RwSun5HVyNAy --execute \nSELECT actionType, COUNT(*) as count, MAX(createdAt) as last_seen\nFROM lead_activities\nGROUP BY actionType\nORDER BY count DESC;\n\nSELECT post_slug, platform, COUNT(*) as shares, MAX(shared_at) as last_share\nFROM share_analytics\nGROUP BY post_slug, platform\nORDER BY shares DESC\nLIMIT 20;\n",
+  "returncode": 1,
+  "logs": [
+    "actionType\tcount\tlast_seen",
+    "guide_download\t66\t2026-03-06 17:43:27",
+    "quote_request\t54\t2026-03-06 17:43:24",
+    "cart_addition\t41\t2026-03-06 17:43:27",
+    "contact_form\t38\t2026-03-06 17:43:27",
+    "newsletter_signup\t32\t2026-03-06 17:43:27",
+    "ERROR 1054 (42S22) at line 7: Unknown column 'post_slug' in 'group statement'"
+  ]
+}

@@ -1,0 +1,1 @@
+ALTER TABLE `orders` MODIFY COLUMN `orderNumber` varchar(50);

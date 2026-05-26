@@ -1,0 +1,9 @@
+{
+  "query": "UPDATE blog_posts \nSET featuredImage = CASE \n  WHEN slug = 'inside-arcade-assistant-9-ai-personalities' THEN '/blog-images/arcade-cabinet-led.jpg'\n  WHEN slug = 'future-retro-gaming-smart-arcade-cabinets' THEN '/blog-images/rgb-led-buttons.jpg'\n  WHEN slug = 'battle-for-gaming-rights-corporate-control' THEN '/blog-images/retro-arcade-room.jpg'\n  ELSE featuredImage\nEND\nWHERE slug IN ('inside-arcade-assistant-9-ai-personalities', 'future-retro-gaming-smart-arcade-cabinets', 'battle-for-gaming-rights-corporate-control');",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3Zjrhm9wQQzAHNX.f087010dd964 --database gqVDaKHQH8RwSun5HVyNAy --execute UPDATE blog_posts \nSET featuredImage = CASE \n  WHEN slug = 'inside-arcade-assistant-9-ai-personalities' THEN '/blog-images/arcade-cabinet-led.jpg'\n  WHEN slug = 'future-retro-gaming-smart-arcade-cabinets' THEN '/blog-images/rgb-led-buttons.jpg'\n  WHEN slug = 'battle-for-gaming-rights-corporate-control' THEN '/blog-images/retro-arcade-room.jpg'\n  ELSE featuredImage\nEND\nWHERE slug IN ('inside-arcade-assistant-9-ai-personalities', 'future-retro-gaming-smart-arcade-cabinets', 'battle-for-gaming-rights-corporate-control');",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 75
+}

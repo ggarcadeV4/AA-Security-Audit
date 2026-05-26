@@ -1,0 +1,80 @@
+{
+  "query": "\nSELECT email, name, downloadedAt FROM guide_downloads \nWHERE email NOT LIKE '%example.com%' AND email NOT LIKE '%test%'\nORDER BY downloadedAt DESC;\n\nSELECT email, actionType, createdAt FROM lead_activities \nWHERE email NOT LIKE '%example.com%' AND email NOT LIKE '%test%'\nORDER BY createdAt DESC LIMIT 20;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3Zjrhm9wQQzAHNX.f087010dd964 --database gqVDaKHQH8RwSun5HVyNAy --execute \nSELECT email, name, downloadedAt FROM guide_downloads \nWHERE email NOT LIKE '%example.com%' AND email NOT LIKE '%test%'\nORDER BY downloadedAt DESC;\n\nSELECT email, actionType, createdAt FROM lead_activities \nWHERE email NOT LIKE '%example.com%' AND email NOT LIKE '%test%'\nORDER BY createdAt DESC LIMIT 20;\n",
+  "rows": [
+    {
+      "email": "gregferguson@gandgarcade.net",
+      "name": "Gregory Ferguson",
+      "downloadedAt": "2026-01-27 03:21:39"
+    },
+    {
+      "email": "email",
+      "name": "actionType",
+      "downloadedAt": "createdAt"
+    },
+    {
+      "email": "greg@arcadessistant.com",
+      "name": "cart_addition",
+      "downloadedAt": "2026-02-22 20:45:18"
+    },
+    {
+      "email": "greg@arcadessistant.com",
+      "name": "cart_addition",
+      "downloadedAt": "2026-02-22 20:30:08"
+    },
+    {
+      "email": "greg@arcadessistant.com",
+      "name": "cart_addition",
+      "downloadedAt": "2026-02-22 20:25:33"
+    },
+    {
+      "email": "greg@arcadessistant.com",
+      "name": "cart_addition",
+      "downloadedAt": "2026-02-22 20:25:09"
+    },
+    {
+      "email": "greg@arcadessistant.com",
+      "name": "cart_addition",
+      "downloadedAt": "2026-02-22 19:44:59"
+    },
+    {
+      "email": "greg@arcadessistant.com",
+      "name": "cart_addition",
+      "downloadedAt": "2026-02-22 19:44:34"
+    },
+    {
+      "email": "greg@arcadessistant.com",
+      "name": "cart_addition",
+      "downloadedAt": "2026-02-22 19:15:08"
+    },
+    {
+      "email": "greg@arcadessistant.com",
+      "name": "cart_addition",
+      "downloadedAt": "2026-02-22 19:14:52"
+    },
+    {
+      "email": "greg@arcadessistant.com",
+      "name": "cart_addition",
+      "downloadedAt": "2026-02-22 19:11:33"
+    },
+    {
+      "email": "greg@arcadessistant.com",
+      "name": "cart_addition",
+      "downloadedAt": "2026-02-22 19:11:22"
+    },
+    {
+      "email": "greg@arcadessistant.com",
+      "name": "cart_addition",
+      "downloadedAt": "2026-02-22 19:11:13"
+    },
+    {
+      "email": "gregferguson@gandgarcade.net",
+      "name": "guide_download",
+      "downloadedAt": "2026-01-27 03:21:40"
+    }
+  ],
+  "messages": [],
+  "stdout": "email\tname\tdownloadedAt\ngregferguson@gandgarcade.net\tGregory Ferguson\t2026-01-27 03:21:39\nemail\tactionType\tcreatedAt\ngreg@arcadessistant.com\tcart_addition\t2026-02-22 20:45:18\ngreg@arcadessistant.com\tcart_addition\t2026-02-22 20:30:08\ngreg@arcadessistant.com\tcart_addition\t2026-02-22 20:25:33\ngreg@arcadessistant.com\tcart_addition\t2026-02-22 20:25:09\ngreg@arcadessistant.com\tcart_addition\t2026-02-22 19:44:59\ngreg@arcadessistant.com\tcart_addition\t2026-02-22 19:44:34\ngreg@arcadessistant.com\tcart_addition\t2026-02-22 19:15:08\ngreg@arcadessistant.com\tcart_addition\t2026-02-22 19:14:52\ngreg@arcadessistant.com\tcart_addition\t2026-02-22 19:11:33\ngreg@arcadessistant.com\tcart_addition\t2026-02-22 19:11:22\ngreg@arcadessistant.com\tcart_addition\t2026-02-22 19:11:13\ngregferguson@gandgarcade.net\tguide_download\t2026-01-27 03:21:40\n",
+  "stderr": "",
+  "execution_time_ms": 448
+}

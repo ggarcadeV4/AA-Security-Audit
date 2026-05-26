@@ -1,0 +1,22 @@
+{
+  "query": "SELECT id, title, slug, createdAt FROM blog_posts WHERE title LIKE '%Meet the Team%' ORDER BY createdAt DESC;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3Zjrhm9wQQzAHNX.f087010dd964 --database gqVDaKHQH8RwSun5HVyNAy --execute SELECT id, title, slug, createdAt FROM blog_posts WHERE title LIKE '%Meet the Team%' ORDER BY createdAt DESC;",
+  "rows": [
+    {
+      "id": "60001",
+      "title": "Meet the Team: The 9 AI Personalities Powering Your Arcade Experience",
+      "slug": "arcade-assistant-ai-personalities",
+      "createdAt": "2026-01-25 06:09:26"
+    },
+    {
+      "id": "30001",
+      "title": "Meet the Team: The 9 AI Personalities Powering Your Arcade Experience",
+      "slug": "meet-the-team-arcade-assistant-ai-personalities",
+      "createdAt": "2026-01-25 04:28:38"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\ttitle\tslug\tcreatedAt\n60001\tMeet the Team: The 9 AI Personalities Powering Your Arcade Experience\tarcade-assistant-ai-personalities\t2026-01-25 06:09:26\n30001\tMeet the Team: The 9 AI Personalities Powering Your Arcade Experience\tmeet-the-team-arcade-assistant-ai-personalities\t2026-01-25 04:28:38\n",
+  "stderr": "",
+  "execution_time_ms": 199
+}

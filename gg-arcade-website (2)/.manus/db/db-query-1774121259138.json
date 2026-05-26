@@ -1,0 +1,22 @@
+{
+  "query": "\nSELECT platform, COUNT(*) as shares FROM share_analytics GROUP BY platform ORDER BY shares DESC;\n\nSELECT postSlug, COUNT(*) as shares FROM share_analytics GROUP BY postSlug ORDER BY shares DESC LIMIT 10;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3Zjrhm9wQQzAHNX.f087010dd964 --database gqVDaKHQH8RwSun5HVyNAy --execute \nSELECT platform, COUNT(*) as shares FROM share_analytics GROUP BY platform ORDER BY shares DESC;\n\nSELECT postSlug, COUNT(*) as shares FROM share_analytics GROUP BY postSlug ORDER BY shares DESC LIMIT 10;\n",
+  "rows": [
+    {
+      "platform": "native",
+      "shares": "1"
+    },
+    {
+      "platform": "postSlug",
+      "shares": "shares"
+    },
+    {
+      "platform": "meet-the-team-arcade-assistant-ai-personalities",
+      "shares": "1"
+    }
+  ],
+  "messages": [],
+  "stdout": "platform\tshares\nnative\t1\npostSlug\tshares\nmeet-the-team-arcade-assistant-ai-personalities\t1\n",
+  "stderr": "",
+  "execution_time_ms": 409
+}

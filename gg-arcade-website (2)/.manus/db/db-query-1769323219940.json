@@ -1,0 +1,9 @@
+{
+  "query": "UPDATE blog_posts \nSET \n  title = 'The Future of Retro Gaming: Smart Arcade Cabinets and Adaptive Technology',\n  slug = 'future-retro-gaming-smart-arcade-cabinets',\n  excerpt = 'Step into the new era of arcade gaming where heritage meets innovation. Discover how intelligent technology is preserving classic games while creating personalized, adaptive experiences that honor the golden age of arcades.'\nWHERE slug = 'ai-revolutionizing-arcade-gaming';",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3Zjrhm9wQQzAHNX.f087010dd964 --database gqVDaKHQH8RwSun5HVyNAy --execute UPDATE blog_posts \nSET \n  title = 'The Future of Retro Gaming: Smart Arcade Cabinets and Adaptive Technology',\n  slug = 'future-retro-gaming-smart-arcade-cabinets',\n  excerpt = 'Step into the new era of arcade gaming where heritage meets innovation. Discover how intelligent technology is preserving classic games while creating personalized, adaptive experiences that honor the golden age of arcades.'\nWHERE slug = 'ai-revolutionizing-arcade-gaming';",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 59
+}

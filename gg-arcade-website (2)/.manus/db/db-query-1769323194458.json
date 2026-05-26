@@ -1,0 +1,38 @@
+{
+  "query": "SELECT id, title, slug, excerpt, publishedAt FROM blog_posts WHERE status = 'published' ORDER BY publishedAt DESC;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3Zjrhm9wQQzAHNX.f087010dd964 --database gqVDaKHQH8RwSun5HVyNAy --execute SELECT id, title, slug, excerpt, publishedAt FROM blog_posts WHERE status = 'published' ORDER BY publishedAt DESC;",
+  "rows": [
+    {
+      "id": "60001",
+      "title": "Meet the Team: The 9 AI Personalities Powering Your Arcade Experience",
+      "slug": "arcade-assistant-ai-personalities",
+      "excerpt": "When you step up to a G&G Arcade cabinet, you're not just playing games—you're interacting with a sophisticated AI-powered system that thinks, adapts, and responds to your needs. Discover the nine specialized AI personalities that make Arcade Assistant the most intelligent arcade platform ever built.",
+      "publishedAt": "2026-01-25 06:09:26"
+    },
+    {
+      "id": "30001",
+      "title": "Meet the Team: The 9 AI Personalities Powering Your Arcade Experience",
+      "slug": "meet-the-team-arcade-assistant-ai-personalities",
+      "excerpt": "Discover the 9 specialized AI personalities powering every G&G Arcade cabinet. From Launch Boy Lora to Doc, learn how distributed intelligence creates a smarter, more responsive arcade experience that goes far beyond traditional game launchers.",
+      "publishedAt": "2026-01-25 04:28:38"
+    },
+    {
+      "id": "1",
+      "title": "The Battle for Gaming Rights: How Corporate Control Is Undermining Arcadia's Golden Age",
+      "slug": "battle-for-gaming-rights-corporate-control",
+      "excerpt": "A deep dive into the battle over gaming rights, digital ownership, and why retro arcade cabinets are more than nostalgia—they're a statement about who controls your gaming experience.",
+      "publishedAt": "2026-01-23 23:33:41"
+    },
+    {
+      "id": "60002",
+      "title": "How AI is Revolutionizing the Arcade Gaming Experience",
+      "slug": "ai-revolutionizing-arcade-gaming",
+      "excerpt": "Step into any classic arcade, and you'll instantly recognize the rhythmic hum of machines, the glow of pixelated screens, and that unmistakable mix of excitement and nostalgia. Discover how artificial intelligence is enhancing the arcade experience without taking away its soul—blending heritage with innovation to create intelligent, adaptive gameplay.",
+      "publishedAt": "2025-11-09 19:00:00"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\ttitle\tslug\texcerpt\tpublishedAt\n60001\tMeet the Team: The 9 AI Personalities Powering Your Arcade Experience\tarcade-assistant-ai-personalities\tWhen you step up to a G&G Arcade cabinet, you're not just playing games—you're interacting with a sophisticated AI-powered system that thinks, adapts, and responds to your needs. Discover the nine specialized AI personalities that make Arcade Assistant the most intelligent arcade platform ever built.\t2026-01-25 06:09:26\n30001\tMeet the Team: The 9 AI Personalities Powering Your Arcade Experience\tmeet-the-team-arcade-assistant-ai-personalities\tDiscover the 9 specialized AI personalities powering every G&G Arcade cabinet. From Launch Boy Lora to Doc, learn how distributed intelligence creates a smarter, more responsive arcade experience that goes far beyond traditional game launchers.\t2026-01-25 04:28:38\n1\tThe Battle for Gaming Rights: How Corporate Control Is Undermining Arcadia's Golden Age\tbattle-for-gaming-rights-corporate-control\tA deep dive into the battle over gaming rights, digital ownership, and why retro arcade cabinets are more than nostalgia—they're a statement about who controls your gaming experience.\t2026-01-23 23:33:41\n60002\tHow AI is Revolutionizing the Arcade Gaming Experience\tai-revolutionizing-arcade-gaming\tStep into any classic arcade, and you'll instantly recognize the rhythmic hum of machines, the glow of pixelated screens, and that unmistakable mix of excitement and nostalgia. Discover how artificial intelligence is enhancing the arcade experience without taking away its soul—blending heritage with innovation to create intelligent, adaptive gameplay.\t2025-11-09 19:00:00\n",
+  "stderr": "",
+  "execution_time_ms": 147
+}

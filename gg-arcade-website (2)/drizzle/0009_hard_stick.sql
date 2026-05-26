@@ -1,0 +1,1 @@
+ALTER TABLE `users` ADD `ownerStatus` enum('available','away','busy') DEFAULT 'available';

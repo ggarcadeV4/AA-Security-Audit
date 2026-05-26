@@ -1,0 +1,21 @@
+{
+  "name": "G&G Arcade - Custom Arcade Cabinets",
+  "short_name": "G&G Arcade",
+  "description": "Handcrafted custom arcade cabinets with modern technology",
+  "icons": [
+    {
+      "src": "https://d2xsxph8kpxj0f.cloudfront.net/310419663026804586/gqVDaKHQH8RwSun5HVyNAy/android-chrome-192x192_e8a24077.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://d2xsxph8kpxj0f.cloudfront.net/310419663026804586/gqVDaKHQH8RwSun5HVyNAy/android-chrome-512x512_6d3ec9ed.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#8b5cf6",
+  "background_color": "#0a0118",
+  "display": "standalone",
+  "start_url": "/"
+}

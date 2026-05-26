@@ -1,0 +1,16 @@
+{
+  "query": "SELECT id, name, email, role FROM users WHERE email = 'greg@arcadeassistant.com';",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3Zjrhm9wQQzAHNX.f087010dd964 --database gqVDaKHQH8RwSun5HVyNAy --execute SELECT id, name, email, role FROM users WHERE email = 'greg@arcadeassistant.com';",
+  "rows": [
+    {
+      "id": "1",
+      "name": "G & G Arcade",
+      "email": "greg@arcadeassistant.com",
+      "role": "admin"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tname\temail\trole\n1\tG & G Arcade\tgreg@arcadeassistant.com\tadmin\n",
+  "stderr": "",
+  "execution_time_ms": 55
+}

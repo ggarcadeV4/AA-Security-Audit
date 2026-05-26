@@ -1,0 +1,9 @@
+{
+  "query": "UPDATE blog_posts \nSET title = 'Inside Arcade Assistant: Meet the 9 AI Personalities Behind Every G&G Cabinet',\n    slug = 'inside-arcade-assistant-9-ai-personalities'\nWHERE id = 60001;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3Zjrhm9wQQzAHNX.f087010dd964 --database gqVDaKHQH8RwSun5HVyNAy --execute UPDATE blog_posts \nSET title = 'Inside Arcade Assistant: Meet the 9 AI Personalities Behind Every G&G Cabinet',\n    slug = 'inside-arcade-assistant-9-ai-personalities'\nWHERE id = 60001;",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 58
+}

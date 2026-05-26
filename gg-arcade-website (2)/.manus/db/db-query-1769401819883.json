@@ -1,0 +1,21 @@
+{
+  "query": "SELECT id, title, SUBSTRING(content, 1, 200) as content_preview \nFROM blog_posts \nWHERE content LIKE '%Launch Boy%';",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3Zjrhm9wQQzAHNX.f087010dd964 --database gqVDaKHQH8RwSun5HVyNAy --execute SELECT id, title, SUBSTRING(content, 1, 200) as content_preview \nFROM blog_posts \nWHERE content LIKE '%Launch Boy%';",
+  "rows": [
+    {
+      "id": "60001",
+      "title": "Inside Arcade Assistant: Meet the 9 AI Personalities Behind Every G&G Cabinet",
+      "content_preview": "# Meet the Team: The 9 AI Personalities Powering Your Arcade Experience"
+    }
+  ],
+  "messages": [
+    "**Author:** Greg Ferguson, G&G Arcade  ",
+    "**Date:** January 25, 2026  ",
+    "**Reading Time:** 8 minutes",
+    "---",
+    "When you step up to a G&"
+  ],
+  "stdout": "id\ttitle\tcontent_preview\n60001\tInside Arcade Assistant: Meet the 9 AI Personalities Behind Every G&G Cabinet\t# Meet the Team: The 9 AI Personalities Powering Your Arcade Experience\n\n**Author:** Greg Ferguson, G&G Arcade  \n**Date:** January 25, 2026  \n**Reading Time:** 8 minutes\n\n---\n\nWhen you step up to a G&\n",
+  "stderr": "",
+  "execution_time_ms": 136
+}

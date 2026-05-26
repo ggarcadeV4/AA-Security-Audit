@@ -1,0 +1,190 @@
+{
+  "query": "\nSELECT id, email, metadata, createdAt FROM lead_activities WHERE actionType = 'guide_download' ORDER BY createdAt DESC LIMIT 30;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3Zjrhm9wQQzAHNX.f087010dd964 --database gqVDaKHQH8RwSun5HVyNAy --execute \nSELECT id, email, metadata, createdAt FROM lead_activities WHERE actionType = 'guide_download' ORDER BY createdAt DESC LIMIT 30;\n",
+  "rows": [
+    {
+      "id": "150078",
+      "email": "noname-1772819007259@example.com",
+      "metadata": "NULL",
+      "createdAt": "2026-03-06 17:43:27"
+    },
+    {
+      "id": "150072",
+      "email": "test@example.com",
+      "metadata": "\"{\\\"source\\\":\\\"free_guide_page\\\"}\"",
+      "createdAt": "2026-03-06 17:43:25"
+    },
+    {
+      "id": "150075",
+      "email": "timestamp-1772819005720@example.com",
+      "metadata": "NULL",
+      "createdAt": "2026-03-06 17:43:25"
+    },
+    {
+      "id": "150074",
+      "email": "repeat-1772819005264@example.com",
+      "metadata": "NULL",
+      "createdAt": "2026-03-06 17:43:25"
+    },
+    {
+      "id": "150073",
+      "email": "repeat-1772819005264@example.com",
+      "metadata": "NULL",
+      "createdAt": "2026-03-06 17:43:25"
+    },
+    {
+      "id": "150071",
+      "email": "cold-filter-1772819003866@example.com",
+      "metadata": "NULL",
+      "createdAt": "2026-03-06 17:43:24"
+    },
+    {
+      "id": "150070",
+      "email": "john@example.com",
+      "metadata": "\"{\\\"source\\\":\\\"free_guide_page\\\"}\"",
+      "createdAt": "2026-03-06 17:43:24"
+    },
+    {
+      "id": "150067",
+      "email": "warm-filter-1772819003866@example.com",
+      "metadata": "NULL",
+      "createdAt": "2026-03-06 17:43:24"
+    },
+    {
+      "id": "150068",
+      "email": "test@example.com",
+      "metadata": "\"{\\\"source\\\":\\\"free_guide_page\\\"}\"",
+      "createdAt": "2026-03-06 17:43:24"
+    },
+    {
+      "id": "150058",
+      "email": "exact-75-1772819003134@example.com",
+      "metadata": "NULL",
+      "createdAt": "2026-03-06 17:43:23"
+    },
+    {
+      "id": "150055",
+      "email": "score1-1772819003295@example.com",
+      "metadata": "NULL",
+      "createdAt": "2026-03-06 17:43:23"
+    },
+    {
+      "id": "150061",
+      "email": "skip-warm-1772819003803@example.com",
+      "metadata": "NULL",
+      "createdAt": "2026-03-06 17:43:23"
+    },
+    {
+      "id": "150048",
+      "email": "chrono-1772819002673@example.com",
+      "metadata": "NULL",
+      "createdAt": "2026-03-06 17:43:22"
+    },
+    {
+      "id": "150034",
+      "email": "upgrade-1772819001342@example.com",
+      "metadata": "NULL",
+      "createdAt": "2026-03-06 17:43:21"
+    },
+    {
+      "id": "150036",
+      "email": "activities-1772819001576@example.com",
+      "metadata": "NULL",
+      "createdAt": "2026-03-06 17:43:21"
+    },
+    {
+      "id": "150031",
+      "email": "hot-1772819000684@example.com",
+      "metadata": "NULL",
+      "createdAt": "2026-03-06 17:43:21"
+    },
+    {
+      "id": "150021",
+      "email": "warm-1772819000075@example.com",
+      "metadata": "NULL",
+      "createdAt": "2026-03-06 17:43:20"
+    },
+    {
+      "id": "150022",
+      "email": "cold-no-email-1772818999628@example.com",
+      "metadata": "NULL",
+      "createdAt": "2026-03-06 17:43:20"
+    },
+    {
+      "id": "150016",
+      "email": "cold-1772818999539@example.com",
+      "metadata": "NULL",
+      "createdAt": "2026-03-06 17:43:19"
+    },
+    {
+      "id": "150018",
+      "email": "warm-no-email-1772818999628@example.com",
+      "metadata": "NULL",
+      "createdAt": "2026-03-06 17:43:19"
+    },
+    {
+      "id": "150007",
+      "email": "hot-trigger-1772818995928@example.com",
+      "metadata": "NULL",
+      "createdAt": "2026-03-06 17:43:18"
+    },
+    {
+      "id": "150008",
+      "email": "multi-1772818998337@example.com",
+      "metadata": "NULL",
+      "createdAt": "2026-03-06 17:43:18"
+    },
+    {
+      "id": "150001",
+      "email": "test-lead-1772818995932@example.com",
+      "metadata": "NULL",
+      "createdAt": "2026-03-06 17:43:16"
+    },
+    {
+      "id": "30001",
+      "email": "gregferguson@gandgarcade.net",
+      "metadata": "\"{\\\"source\\\":\\\"free_guide_page\\\"}\"",
+      "createdAt": "2026-01-27 03:21:40"
+    },
+    {
+      "id": "137",
+      "email": "skip-warm-1769479474213@example.com",
+      "metadata": "NULL",
+      "createdAt": "2026-01-27 02:04:34"
+    },
+    {
+      "id": "136",
+      "email": "exact-75-1769479473562@example.com",
+      "metadata": "NULL",
+      "createdAt": "2026-01-27 02:04:33"
+    },
+    {
+      "id": "126",
+      "email": "activities-1769479472118@example.com",
+      "metadata": "NULL",
+      "createdAt": "2026-01-27 02:04:32"
+    },
+    {
+      "id": "125",
+      "email": "no-duplicates-1769479471136@example.com",
+      "metadata": "NULL",
+      "createdAt": "2026-01-27 02:04:31"
+    },
+    {
+      "id": "115",
+      "email": "warm-no-email-1769479469849@example.com",
+      "metadata": "NULL",
+      "createdAt": "2026-01-27 02:04:30"
+    },
+    {
+      "id": "117",
+      "email": "cold-no-email-1769479469849@example.com",
+      "metadata": "NULL",
+      "createdAt": "2026-01-27 02:04:30"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\temail\tmetadata\tcreatedAt\n150078\tnoname-1772819007259@example.com\tNULL\t2026-03-06 17:43:27\n150072\ttest@example.com\t\"{\\\"source\\\":\\\"free_guide_page\\\"}\"\t2026-03-06 17:43:25\n150075\ttimestamp-1772819005720@example.com\tNULL\t2026-03-06 17:43:25\n150074\trepeat-1772819005264@example.com\tNULL\t2026-03-06 17:43:25\n150073\trepeat-1772819005264@example.com\tNULL\t2026-03-06 17:43:25\n150071\tcold-filter-1772819003866@example.com\tNULL\t2026-03-06 17:43:24\n150070\tjohn@example.com\t\"{\\\"source\\\":\\\"free_guide_page\\\"}\"\t2026-03-06 17:43:24\n150067\twarm-filter-1772819003866@example.com\tNULL\t2026-03-06 17:43:24\n150068\ttest@example.com\t\"{\\\"source\\\":\\\"free_guide_page\\\"}\"\t2026-03-06 17:43:24\n150058\texact-75-1772819003134@example.com\tNULL\t2026-03-06 17:43:23\n150055\tscore1-1772819003295@example.com\tNULL\t2026-03-06 17:43:23\n150061\tskip-warm-1772819003803@example.com\tNULL\t2026-03-06 17:43:23\n150048\tchrono-1772819002673@example.com\tNULL\t2026-03-06 17:43:22\n150034\tupgrade-1772819001342@example.com\tNULL\t2026-03-06 17:43:21\n150036\tactivities-1772819001576@example.com\tNULL\t2026-03-06 17:43:21\n150031\thot-1772819000684@example.com\tNULL\t2026-03-06 17:43:21\n150021\twarm-1772819000075@example.com\tNULL\t2026-03-06 17:43:20\n150022\tcold-no-email-1772818999628@example.com\tNULL\t2026-03-06 17:43:20\n150016\tcold-1772818999539@example.com\tNULL\t2026-03-06 17:43:19\n150018\twarm-no-email-1772818999628@example.com\tNULL\t2026-03-06 17:43:19\n150007\thot-trigger-1772818995928@example.com\tNULL\t2026-03-06 17:43:18\n150008\tmulti-1772818998337@example.com\tNULL\t2026-03-06 17:43:18\n150001\ttest-lead-1772818995932@example.com\tNULL\t2026-03-06 17:43:16\n30001\tgregferguson@gandgarcade.net\t\"{\\\"source\\\":\\\"free_guide_page\\\"}\"\t2026-01-27 03:21:40\n137\tskip-warm-1769479474213@example.com\tNULL\t2026-01-27 02:04:34\n136\texact-75-1769479473562@example.com\tNULL\t2026-01-27 02:04:33\n126\tactivities-1769479472118@example.com\tNULL\t2026-01-27 02:04:32\n125\tno-duplicates-1769479471136@example.com\tNULL\t2026-01-27 02:04:31\n115\twarm-no-email-1769479469849@example.com\tNULL\t2026-01-27 02:04:30\n117\tcold-no-email-1769479469849@example.com\tNULL\t2026-01-27 02:04:30\n",
+  "stderr": "",
+  "execution_time_ms": 512
+}

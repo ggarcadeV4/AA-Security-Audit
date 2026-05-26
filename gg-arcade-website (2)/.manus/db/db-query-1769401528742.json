@@ -1,0 +1,9 @@
+{
+  "query": "UPDATE blog_posts \nSET title = 'Behind the Screens: How Our 9 AI Personalities Transform Your Gaming Experience',\n    slug = 'ai-personalities-transform-gaming-experience'\nWHERE id = 3;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3Zjrhm9wQQzAHNX.f087010dd964 --database gqVDaKHQH8RwSun5HVyNAy --execute UPDATE blog_posts \nSET title = 'Behind the Screens: How Our 9 AI Personalities Transform Your Gaming Experience',\n    slug = 'ai-personalities-transform-gaming-experience'\nWHERE id = 3;",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 65
+}

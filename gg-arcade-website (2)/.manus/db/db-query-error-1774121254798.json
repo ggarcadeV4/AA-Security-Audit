@@ -1,0 +1,12 @@
+{
+  "query": "\nSELECT platform, COUNT(*) as shares FROM share_analytics GROUP BY platform ORDER BY shares DESC;\n\nSELECT postSlug, COUNT(*) as shares FROM share_analytics GROUP BY postSlug ORDER BY shares DESC LIMIT 10;\n\nSELECT COUNT(*) as total_published_posts FROM blog_posts WHERE isPublished = 1;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3Zjrhm9wQQzAHNX.f087010dd964 --database gqVDaKHQH8RwSun5HVyNAy --execute \nSELECT platform, COUNT(*) as shares FROM share_analytics GROUP BY platform ORDER BY shares DESC;\n\nSELECT postSlug, COUNT(*) as shares FROM share_analytics GROUP BY postSlug ORDER BY shares DESC LIMIT 10;\n\nSELECT COUNT(*) as total_published_posts FROM blog_posts WHERE isPublished = 1;\n",
+  "returncode": 1,
+  "logs": [
+    "platform\tshares",
+    "native\t1",
+    "postSlug\tshares",
+    "meet-the-team-arcade-assistant-ai-personalities\t1",
+    "ERROR 1054 (42S22) at line 6: Unknown column 'ispublished' in 'where clause'"
+  ]
+}

@@ -1,5 +1,45 @@
 # ROLLING LOG
 
+## 2026-05-25 LATE-2 (Antigravity Session — Auto-Detect, Auto-Configure, Detection Bug Discovery)
+
+**Net Progress**: Built complete auto-detect and auto-configure system for Console Wizard (4 commits). Device scanner bridge, profile generator for 9 emulators, Dolphin/Cemu individual routes, frontend UI with 3 buttons. User tested with 8BitDo Ultimate Wireless Controller — device pill correct ("Ultimate Wireless Controller"), but Configurator and Chuck AI wrong ("Xbox 360 Controller" / "PactoTech"). Root cause: encoder_detector.py assumes ALL VID 045E devices are PactoTech. Claude Code prompt created with exact fixes.
+
+**Key Wins:**
+
+### Auto-Configure System (Phases 1-2C)
+- `GET /devices` endpoint bridges Chuck's device_scanner into Wizard
+- `input_profile_generator.py` — 9 emulator translators (RetroArch, DuckStation, PPSSPP, RPCS3, Yuzu, Citra, Xenia, Vita3K, Redream)
+- `POST /auto-configure-all` — one-click bulk configuration, confirmation-gated
+- `POST /auto-configure/dolphin` — structured XML route for GCPadNew.ini
+- `POST /auto-configure/cemu` — structured XML route for controller profile
+- `AutoConfigureSection.jsx` + `auto-configure.css` — device pill, 3 buttons, result chips
+
+### Bug Discovery (from live testing)
+- Device pill reads `pygame.joystick.get_name()` -> correct ("Ultimate Wireless Controller")
+- Configurator reads `encoder_detector.py` -> wrong ("Xbox 360 Controller / Microsoft")
+- Chuck AI reads same bad source -> wrong ("PactoTech connected")
+- Root cause: `_build_topology_boards_from_nodes()` assigns PactoTech identity based on interface count alone
+
+### Claude Code Prompt
+- Created `AI-Hub/prompts/fix-device-detection-misclassification.md`
+- 4 bugs documented with exact file paths, line numbers, and fixes
+- Live evidence table from user testing included
+- No-emoji and human-readability constraints added
+
+**Commits (all pushed to codex/2026-04-23-baseline):**
+- `8c329e9` Phase 1: GET /devices endpoint
+- `a5374fc` Phase 2A: Input profile generator + bulk route
+- `1915ef6` Phase 2B: Dolphin/Cemu auto-configure endpoints
+- `1d0b3ea` Phase 2C: Frontend UI (AutoConfigureSection)
+
+**State of Union — What's Next:**
+1. Paste Claude Code prompt -> fix device misclassification (4 files)
+2. Backend RLS security pass
+3. Diagnostic Mode (Vicky, Chuck, LEDBlinky, Doc)
+4. YouTube Content Tracker (Electron app)
+
+---
+
 ## 2026-05-25 LATE (Antigravity Session — Phase 2b: Full Write Capability, 17 Emulators)
 
 **Net Progress**: Expanded full write capability (targeted config patching) to **17 emulators** across Controller Chuck (6 arcade) and Controller Wizard (11 console/handheld). Architecture uses **Option B** — domain classifications stay unchanged while `wizard_config_writer.py` has its own independent gate. Existing pipeline stays conservative; new surgical patch routes can fix any key/value. Resolved all 3 Claude Code audit findings. Both panels fully wired end-to-end.

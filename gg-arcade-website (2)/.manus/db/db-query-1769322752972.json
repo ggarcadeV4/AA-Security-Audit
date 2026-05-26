@@ -1,0 +1,9 @@
+{
+  "query": "CREATE TABLE IF NOT EXISTS `share_analytics` (\n  `id` int AUTO_INCREMENT NOT NULL,\n  `postSlug` varchar(255) NOT NULL,\n  `platform` enum('twitter', 'facebook', 'linkedin', 'reddit', 'native') NOT NULL,\n  `referrer` varchar(500),\n  `userAgent` varchar(500),\n  `clickedAt` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  CONSTRAINT `share_analytics_id` PRIMARY KEY(`id`)\n);",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3Zjrhm9wQQzAHNX.f087010dd964 --database gqVDaKHQH8RwSun5HVyNAy --execute CREATE TABLE IF NOT EXISTS `share_analytics` (\n  `id` int AUTO_INCREMENT NOT NULL,\n  `postSlug` varchar(255) NOT NULL,\n  `platform` enum('twitter', 'facebook', 'linkedin', 'reddit', 'native') NOT NULL,\n  `referrer` varchar(500),\n  `userAgent` varchar(500),\n  `clickedAt` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  CONSTRAINT `share_analytics_id` PRIMARY KEY(`id`)\n);",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 252
+}
