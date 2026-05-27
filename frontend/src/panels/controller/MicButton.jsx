@@ -125,7 +125,7 @@ export function MicButton({ onTranscript, onListeningChange, disabled, stopTTS, 
                     </>
                 )}
                 <span className="mic-btn__icon" aria-hidden="true">
-                    {listening ? '●' : '🎤'}
+                    {listening ? '●' : '[MIC]'}
                 </span>
             </button>
 

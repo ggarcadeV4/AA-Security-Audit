@@ -243,8 +243,8 @@ export default function VoicePanel() {
 
       try {
         const response = await aiChat({
-          provider: 'claude',
-          model: 'claude-3-5-haiku-20241022',
+          provider: 'gemini',
+
           scope: 'state',
           messages: [
             { role: 'system', content: buildVickySystemPrompt(profileName, hasProfileName) },
@@ -355,8 +355,8 @@ export default function VoicePanel() {
       }
 
       const response = await aiChat({
-        provider: 'claude',
-        model: 'claude-3-5-haiku-20241022',
+        provider: 'gemini',
+
         scope: 'state',
         messages: [
           { role: 'system', content: buildVickySystemPrompt(profileName, hasProfileName) },

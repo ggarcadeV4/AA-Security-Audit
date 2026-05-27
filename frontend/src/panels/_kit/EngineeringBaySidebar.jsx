@@ -8,9 +8,9 @@ import React, {
 import './EngineeringBaySidebar.css';
 import { speak, stopSpeaking } from '../../services/ttsClient';
 import { useDiagnosisMode } from '../../hooks/useDiagnosisMode';
-import { DiagnosisToggle } from '../controller/DiagnosisToggle';
-import { ContextChips } from '../controller/ContextChips';
-import { ExecutionCard } from '../controller/ExecutionCard';
+import { DiagnosisToggle } from './DiagnosisToggle';
+import { ContextChips } from './ContextChips';
+import { ExecutionCard } from './ExecutionCard';
 
 const MAX_VISIBLE_DIAG_CHIPS = 3;
 
@@ -218,9 +218,32 @@ export function EngineeringBaySidebar({ persona, contextAssembler, className = '
 
     useEffect(() => { sendMessageRef.current = sendMessage; }, [sendMessage]);
 
+    // Sanctioned endpoints per persona -- the AI can only call routes in its own lane
+    const ALLOWED_ENDPOINTS = {
+        chuck: ['/api/local/controller/profiles/mapping-override'],
+        wiz: [
+            '/api/local/console_wizard/generate-configs',
+            '/api/local/console_wizard/restore',
+            '/api/local/console_wizard/restore-all',
+            '/api/local/console_wizard/sync-from-chuck',
+        ],
+        blinky: ['/api/local/led/apply', '/api/local/led/preview'],
+        gunner: ['/api/local/lightgun/apply', '/api/local/lightgun/calibrate'],
+        doc: ['/api/local/doc/remediate'],
+    };
+
     const handleExecuteAction = useCallback(async (action) => {
         setExecuteLoading(true);
         try {
+            // Validate endpoint against allowlist
+            const allowed = ALLOWED_ENDPOINTS[persona.id] ?? [];
+            const endpointSafe = allowed.some(prefix => action.endpoint?.startsWith(prefix));
+            if (!action.endpoint || !endpointSafe) {
+                throw new Error(
+                    `Blocked: endpoint "${action.endpoint ?? '(none)'}" is not in ${persona.name}'s allowed list.`
+                );
+            }
+
             const res = await fetch(action.endpoint, {
                 method: 'POST',
                 headers: {
@@ -242,7 +265,7 @@ export function EngineeringBaySidebar({ persona, contextAssembler, className = '
         } finally {
             setExecuteLoading(false);
         }
-    }, [addMessage, persona.id]);
+    }, [addMessage, persona.id, persona.name]);
 
     const handleCancelAction = useCallback(() => {
         addMessage('Cancelled.', 'system');

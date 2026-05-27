@@ -48,8 +48,8 @@ const CHUCK_PERSONA = {
   ],
   id: 'chuck',
   name: 'CHUCK',
-  icon: '⚙️',
-  icon2: '🕹️',
+  icon: '[GEAR]',
+  icon2: '[CTRL]',
   accentColor: '#22c55e',
   accentGlow: 'rgba(34,197,94,0.35)',
   scannerLabel: 'ANALYZING...',
@@ -165,7 +165,7 @@ const JoystickGraphic = memo(({ onDirClick, mappingDir, confirmedDir }) => (
       {/* Confirmation badge for confirmed direction */}
       {confirmedDir && (
         <div className="chuck-mapped-badge dir">
-          ✓ GPIO {confirmedDir.pin}
+          [OK] GPIO {confirmedDir.pin}
         </div>
       )}
     </div>
@@ -187,7 +187,7 @@ const ArcadeButton = memo(({ num, pinLabel, pressed, waiting, confirmed, onClick
       {num}
     </div>
     {confirmed && (
-      <div className="chuck-mapped-badge">✓ GPIO {confirmed.pin}</div>
+      <div className="chuck-mapped-badge">[OK] GPIO {confirmed.pin}</div>
     )}
     <span className={`chuck-btn-pin ${pinLabel ? 'mapped' : ''}`}>
       {pinLabel || '—'}
@@ -760,7 +760,7 @@ export default function ControllerChuckPanel() {
                   disabled={scanLoading}
                   title="Scan for connected encoder boards"
                 >
-                  {scanLoading ? '⏳' : '🔍'} SCAN
+                   {scanLoading ? '...' : '>'} SCAN
                 </button>
                 <button
                   className={`chuck-strip-btn detect ${detectionMode ? 'active' : ''}`}
@@ -783,7 +783,7 @@ export default function ControllerChuckPanel() {
                   onClick={() => setChatOpen(v => !v)}
                   title="Chat with Chuck"
                 >
-                  💬 CHUCK
+                   CHUCK AI
                 </button>
                 <button
                   className="chuck-strip-btn preview"
@@ -895,7 +895,7 @@ export default function ControllerChuckPanel() {
               onClick={() => setChatOpen(false)}
               aria-label="Close sidebar"
             >
-              ✕
+              X
             </button>
             <EngineeringBaySidebar
               persona={CHUCK_PERSONA}

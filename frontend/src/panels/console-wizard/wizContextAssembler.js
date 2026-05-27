@@ -104,11 +104,14 @@ export async function assembleWizContext() {
 
     // Tier 3 — static capability hint
     ctx.availableActions = [
-        'Propose emulator config fix via action block',
+        'Trigger sync-from-chuck to update all emulator configs from current controller mapping',
+        'Run generate-configs to create or update emulator configuration files',
+        'Run auto-configure-all to apply detected controller profile to every emulator',
         'Guide user through Scan / Preview / Apply flow',
         'Advise on Chuck sync gaps',
         'Restore individual or all emulators to Golden defaults',
         'Generate TeknoParrot per-game profiles',
+        'Read emulator health, config contents, and detected controller info',
     ];
 
     return ctx;

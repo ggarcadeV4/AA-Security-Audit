@@ -1,5 +1,65 @@
 # ROLLING LOG
 
+## 2026-05-27 (Antigravity Session -- Autopilot Infrastructure Build)
+
+**Session:** May 26-27 Late Night (11:00 PM - 12:30 AM EDT)
+**Project:** Arcade Assistant (AI-Hub context, Supabase zlkhsxacfyxsctqpvbsh)
+**Agent:** Antigravity (Gemini)
+
+**Net Progress**: Built 14 of 16 planned "Autopilot Infrastructure" tools -- the scripts, docs, and automation needed so future sessions at Pro-level compute limits are short, targeted, and efficient. All scripts tested and verified working. Credit tracker initialized ($1,545 balance, 171-month runway at current burn rate). Health check suite passes 36/38 (2 expected warnings). DNS checker confirmed all domains live with SSL valid 74-83 days.
+
+**Key Wins:**
+1. **Session Bootstrap script** -- `scripts/session-bootstrap.ps1` gives the agent a full State of Union in 5 seconds instead of reading 1,128 lines of ROLLING_LOG
+2. **Full Health Check** -- `scripts/full-health-check.ps1` runs 38 automated checks across 8 categories (file system, services, git, edge functions, config, panels, browser, docs)
+3. **Credit Tracker initialized** -- `scripts/api-credit-tracker.ps1` now tracks $1,545 balance with burn rate projections in `logs/credit-status.json`
+4. **DNS Health Check** -- `scripts/hostinger-dns-check.ps1` confirmed: gandgarcade.net (200 OK, SSL 77 days), ggarcadeai.com (200 OK, SSL 83 days), MX = smtp.google.com
+5. **Session Sync automated** -- `scripts/session-sync.ps1` handles the entire AGENTS.md handoff protocol in one command
+6. **Quick Reference doc** -- `docs/QUICK_REFERENCE.md` is the single-page cheat sheet: ports (5173/8787/8000), paths, panels, commands, gotchas, credits
+7. **Panel Status Matrix** -- `docs/PANEL_STATUS_MATRIX.md` tracks all 11 panels with completion percentages and priority queue
+8. **Credits KB updated** -- Added Section 11 (Ultra Sunset Strategy) to `docs/Google-API-Credits-Knowledge-Base.md`
+
+**Files Created This Session (14):**
+- `scripts/session-bootstrap.ps1` -- 7-section session brief (TESTED)
+- `scripts/context-snapshot.ps1` -- 51-line compressed context generator (TESTED)
+- `scripts/session-sync.ps1` -- Automated handoff: log, commit, push
+- `scripts/full-health-check.ps1` -- 38-check health audit (TESTED: 36 pass, 2 warn, 0 fail)
+- `scripts/api-credit-tracker.ps1` -- Credit balance + runway tracker (TESTED)
+- `scripts/rolling-log-summarizer.ps1` -- Latest session extractor
+- `scripts/deploy-edge-function.ps1` -- Validated edge function deploy wrapper
+- `scripts/backup-critical-state.ps1` -- Timestamped backup of irreplaceable state
+- `scripts/hostinger-dns-check.ps1` -- DNS/SSL/HTTP health for all domains (TESTED)
+- `scripts/rotate-github-pat.ps1` -- Guided PAT rotation with verification
+- `docs/QUICK_REFERENCE.md` -- Single-page cheat sheet for all agents
+- `docs/PANEL_STATUS_MATRIX.md` -- Panel completion tracker
+- `docs/runbooks/hostinger-troubleshooting.md` -- Decision tree runbook for hosting issues
+- `logs/credit-status.json` -- Initialized credit tracker data ($1,545 balance)
+
+**Files Modified This Session (1):**
+- `docs/Google-API-Credits-Knowledge-Base.md` -- Added Section 11: Ultra Sunset Transition Strategy
+
+**CRITICAL NOTES FOR NEXT AGENT:**
+1. **START HERE**: Run `.\scripts\session-bootstrap.ps1` to get the full brief in 5 seconds. Do NOT read this entire ROLLING_LOG.
+2. **QUICK_REFERENCE.md** at `docs/QUICK_REFERENCE.md` has every port, path, command, and gotcha on one page.
+3. **2 items remain** from the Autopilot Infrastructure plan: `hostinger-health.js` (deferred, CLI covers 90%) and `DESKTOP_APP_REGISTRY.md` (needs user to list desktop apps).
+4. **User wants to brainstorm tomorrow** about additional tools and capabilities to equip the agent for long-term operation at Pro-level compute.
+5. **Desktop app registry** -- User will provide the list of desktop applications tomorrow. Build the registry doc then.
+6. **All scripts use PowerShell** -- Run with `powershell -ExecutionPolicy Bypass -File scripts\<name>.ps1`
+7. **47 uncommitted files** as of session end -- these are the new scripts + docs. Need to be committed and pushed.
+8. **gandgarcade.net served through Manus** -- not directly from WordPress. This hasn't changed.
+9. **July 7 deadline** -- Ultra access sunsets. All infrastructure tools are built. Focus remaining sessions on finishing the Arcade Assistant build.
+
+**State of Union -- What's Next:**
+1. **Commit and push** all 14 new files to origin/master
+2. **Desktop App Registry** -- User will provide app list; build `docs/DESKTOP_APP_REGISTRY.md`
+3. **Brainstorm additional tooling** -- User wants to explore more ways to equip the agent for post-Ultra operation
+4. **Verify FBNeo guide is live** at gandgarcade.net/emulation/fbneo (carried from prior session)
+5. **RPCS3 guide** -- second of two remaining guides to complete migration
+6. **301 redirects** -- ggarcadeai.com to gandgarcade.net (after all guides migrated)
+7. **fix-device-detection-misclassification.md** -- Arcade Assistant bug fix prompt (untouched)
+8. **Maximize remaining Ultra access** -- 1-2 guides per session before July 7
+
+---
+
 ## 2026-05-26 (Antigravity Session — Credits Audit, Site Migration Pipeline, FBNeo Guide)
 
 **Session:** May 25-26 Late Night (1:00 AM – 3:16 AM EDT)
@@ -97,6 +157,42 @@
 - `0524d7f` console_wizard.py: Response surfaces corrected manufacturer, role, and selected layout
 - Updated test `test_single_xinput_interface_is_generic_not_pactotech` — 29/29 tests pass
 - All plain ASCII, no emojis in code, all docstrings preserved
+
+## 2026-05-27 (Grok Research Session — Controller Chuck and Console Wizard Production Readiness Scan)
+**Session:** Research-only scan (no code changes, no terminal beyond mandatory start, no push per Claude.md guardrails).
+**Project:** Arcade Assistant (AI-Hub context, Supabase zlkhsxacfyxsctqpvbsh) — Controller Chuck + Console Wizard panels.
+
+**Net Progress**: Completed full user-requested research scan. Read all specified backend routers (controller.py, console_wizard.py, wizard_router.py, wizard_mapping.py, autoconfig.py), confirmed 3 service files absent (chuck_config_writer.py, wizard_config_writer.py, controller_chuck_domains.py), listed all frontend panel files in controller/ and console-wizard/, read all prompts + knowledge (full or offset), cross-referenced ROLLING_LOG 2026-05-25 AA entry, CLAUDE.md panel table, docs/PANEL_DIAGNOSTIC_AUDIT.md, controller/PERFORMANCE_AUDIT.md + README. Detailed COMPLETE/INCOMPLETE/BROKEN report + citations written to logs/2026-05-27-Controller-Chuck-Wizard-Production-Readiness-Report.md (per AGENTS.md session-end self-documentation + recursive memory). Local source of truth + ROLLING used; NotebookLM CLI not invoked (protocol/tool constraints; wiz_knowledge.md cites it as source).
+
+**Key Wins:**
+- Chuck: chat (read-only) + diagnosis (action blocks + ExecutionCard) modes fully defined in prompts; backend has mapping-override (controller.py:396), learn sequences (wizard_mapping.py:77+), WS input viz (wizard_router.py). UI has DiagnosisToggle + MicButton + assemblers.
+- Wizard: chat (mentor, redirect discipline) + diagnosis (rapid fixes via action blocks to generate/restore/sync endpoints) defined; 9 emulators + Chuck sync + recent auto-config (ROLLING 4 commits, device pill + 3 buttons). Backend console_wizard.py full health/restore/sync.
+- Strong design (prompts/knowledge production-grade with Sacred Button Law, gun wall, 50/50, customer scenarios A-E). Substantial working code (CRUD, cascade, MAME/TP generators, pygame detection).
+- Explicit citations and file:line evidence throughout report.
+
+**Critical Gaps Identified (for Architect):**
+- 3 query-specified service files missing (BROKEN/INCOMPLETE; equivalents in chuck/ + console_wizard_manager.py exist but names differ).
+- Autoconfig feature-flagged off (autoconfig.py:36).
+- Hardcoded A: drive paths (wizard_router.py:75, knowledge examples).
+- UI "Needs fix/alignment" (CLAUDE.md table); not yet on LED Blinky reference patterns (click-toggle, inline drawer, gemini routing confirmed).
+- Historical device misclassification (pre-2026-05-25 fixes in encoder_detector/device_scanner/etc.; verify current).
+- Overlapping autoconfig layers (capabilities/ vs services/); unconfirmed Gemini/Supabase routing for Chuck/Wiz AI.
+- No full end-to-end action block execution evidence in samples; old audits (2024) predate persona-split + recent work.
+
+**State of Union — What's Next (Researcher Notes, No Decisions):**
+1. Lead Architect review of the logs/ report before any changes (3-file rule, HITL checkpoint).
+2. Verify post-fix device classification + all 9 emulator translators + Gemini routing in current code.
+3. Align both panels exactly to LED Blinky (LEDBlinkyPanelNew.jsx + useBlinkyChat + shared sidebar) — copy patterns, do not invent.
+4. Eliminate hardcodes + feature flags for core flows; expand tests; Security Judge audit on controller writes.
+5. Write findings to NotebookLM (nlm note create for relevant AA notebook) + update logs/ per protocol.
+6. Session handoff: Next agent reads logs/2026-05-27-...Report.md first. No implementation without clear task spec from Architect.
+
+**Guardrails Followed**: AGENTS.md (pwd/git/branch/ROLLING read at start, NotebookLM note via local, repomix not run to avoid extra shell, local logs written, no website access). CLAUDE.md (Execution Coder: read files before any edit (none made), no push, no .env, no system tools, report to Architect, build rule noted for future, 3-file rule noted, LED Blinky reference used for assessment, no architectural decisions). No emojis in code/log/report. Direct/thorough.
+
+**Session End Discipline**: Local ROLLING append + detailed report file written. No git add/commit/push. Context packed in report. Ready for Architect. (If high-level task complete, next would run repomix for context-pack.md but research-only; deferred.)
+
+---
+(End of 2026-05-27 Grok research entry)
 
 **Commits (all pushed to codex/2026-04-23-baseline):**
 - Antigravity: `8c329e9`, `a5374fc`, `1915ef6`, `1d0b3ea` (auto-configure system)

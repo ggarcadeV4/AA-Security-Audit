@@ -9,7 +9,7 @@
     "_kit": {
       "role": "Shared Panel Kit components",
       "owner": "Core",
-      "components": ["PanelShell", "DiffPreview", "ApplyBar", "useAIAction"],
+      "components": ["PanelShell", "DiffPreview", "ApplyBar", "useAIAction", "DiagnosisToggle", "ExecutionCard", "ContextChips", "MicButton"],
       "tags": ["shared", "utilities", "ui-kit"]
     },
     "voice": {

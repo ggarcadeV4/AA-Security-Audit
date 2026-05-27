@@ -22,13 +22,13 @@ const VIEW_KEY = 'controller_active_view';
 const VIEWS = {
   chuck: {
     id: 'chuck',
-    label: '🕹️ Arcade Cabinet',
+    label: 'Arcade Cabinet',
     subtitle: 'Chuck — Hardware & Pin Mapping',
     Component: ControllerChuckPanel,
   },
   wizard: {
     id: 'wizard',
-    label: '🎮 Console Wizard',
+    label: 'Console Wizard',
     subtitle: 'Emulator Config & Profiles',
     Component: ConsoleWizardPanel,
   },

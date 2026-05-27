@@ -29,16 +29,16 @@ import { docContextAssembler } from './docContextAssembler'
 const DOC_PERSONA = {
   id: 'doc',
   name: 'Doc',
-  icon: '🩺',
+  icon: '[DOC]',
   avatar: '/doc-avatar.jpeg',
   accentColor: '#ec4899',
   accentGlow: 'rgba(236,72,153,0.35)',
   voiceProfile: 'doc',
   chips: [
-    { label: '🔍 CPU Review', text: 'Give me a detailed CPU usage breakdown.' },
-    { label: '🖥️ Hardware Check', text: 'What is the current status of all connected hardware?' },
-    { label: '⚠️ Alert Triage', text: 'Summarize all active alerts and their severity.' },
-    { label: '⚡ Optimize', text: 'Run a quick system optimization and report results.' }
+    { label: 'CPU Review', text: 'Give me a detailed CPU usage breakdown.' },
+    { label: 'Hardware Check', text: 'What is the current status of all connected hardware?' },
+    { label: 'Alert Triage', text: 'Summarize all active alerts and their severity.' },
+    { label: 'Optimize', text: 'Run a quick system optimization and report results.' }
   ],
   emptyHint: 'Ask Doc about performance, hardware, or diagnostics...'
 }
@@ -864,7 +864,7 @@ export default function SystemHealthPanel() {
         onClick={() => setChatOpen(false)}
       />
       <aside className={`eb-chat-drawer ${chatOpen ? 'eb-chat-drawer--open' : ''}`}>
-        <button className="eb-chat-drawer__close" onClick={() => setChatOpen(false)}>✕</button>
+        <button className="eb-chat-drawer__close" onClick={() => setChatOpen(false)}>X</button>
         <EngineeringBaySidebar
           persona={DOC_PERSONA}
           contextAssembler={docContextAssembler}

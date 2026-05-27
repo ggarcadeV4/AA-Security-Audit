@@ -116,6 +116,67 @@ export default function GamepadSetupOverlay({ onClose, fetchJSON }) {
     loadPrefs();
   }, [fetchJSON]);
 
+  // ── Auto-match profile from browser gamepad name ──────
+  // The Browser Gamepad API reports the real device identity even when the
+  // controller is running in XInput mode. We parse VID/PID from the name
+  // string and match against loaded profiles to auto-select the right one.
+  useEffect(() => {
+    if (!gamepadName || !profiles.length || selectedProfile) return;
+
+    const name = gamepadName.toLowerCase();
+
+    // Try VID/PID extraction from browser gamepad id string
+    // Common formats: "... (Vendor: 2dc8 Product: 6002)" or "... Vendor: 2dc8 Product: 6002"
+    const vidMatch = name.match(/vendor[:\s]+([0-9a-f]{4})/i);
+    const pidMatch = name.match(/product[:\s]+([0-9a-f]{4})/i);
+
+    if (vidMatch && pidMatch) {
+      const vid = vidMatch[1].toLowerCase();
+      const pid = pidMatch[1].toLowerCase();
+      const match = profiles.find(p =>
+        p.usb_identifiers?.some(u =>
+          u.vid.toLowerCase() === vid && u.pid.toLowerCase() === pid
+        )
+      );
+      if (match) {
+        console.log('[GamepadSetup] Auto-matched profile by VID/PID:', match.profile_id);
+        setSelectedProfile(match.profile_id);
+        return;
+      }
+    }
+
+    // Fallback: brand/product name substring matching.
+    // This is intentionally simple and case-insensitive via .includes().
+    // Order matters — more specific strings should appear before generic ones
+    // if you ever expand this map.
+    const BRAND_MAP = {
+      '8bitdo pro 2':   '8bitdo_pro_2',
+      '8bitdo sn30':    '8bitdo_sn30',
+      '8bitdo':         '8bitdo_pro_2',
+      'xbox 360':       'xbox_360',
+      'xbox one':       'xbox_360',
+      'dualshock':      'ps4_dualshock',
+      'dualsense':      'ps4_dualshock',
+      'dual shock':     'ps4_dualshock',
+      'ps4':            'ps4_dualshock',
+      'ps5':            'ps4_dualshock',
+      'switch pro':     'switch_pro',
+      'pro controller': 'switch_pro',
+    };
+    for (const [keyword, profileId] of Object.entries(BRAND_MAP)) {
+      if (name.includes(keyword)) {
+        const match = profiles.find(p => p.profile_id === profileId);
+        if (match) {
+          console.log('[GamepadSetup] Auto-matched profile by name:', match.profile_id);
+          setSelectedProfile(match.profile_id);
+          return;
+        }
+      }
+    }
+
+    console.log('[GamepadSetup] No auto-match for gamepad:', gamepadName);
+  }, [gamepadName, profiles, selectedProfile]);
+
   // ── Save preferences helper ───────────────────────────
   const savePreferences = useCallback(async (finalMappings, finalDeadzone) => {
     if (!selectedProfile) return;

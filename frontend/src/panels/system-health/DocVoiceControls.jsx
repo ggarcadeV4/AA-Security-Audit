@@ -294,11 +294,11 @@ export default function DocVoiceControls({ onTranscript, ensureChatOpen }) {
 
     // Stop any TTS playback when user clicks mic (interrupt Doc)
     stopSpeaking()
-    console.log('[Doc Voice] 🔇 Stopped TTS playback')
+    console.log('[Doc Voice] Stopped TTS playback')
 
     // Check WebSocket state BEFORE trying to record
     const ws = wsRef.current
-    console.log('[Doc Voice] 🎤 MIC BUTTON CLICKED')
+    console.log('[Doc Voice] MIC BUTTON CLICKED')
     console.log('[Doc Voice] WebSocket exists?', !!ws)
     console.log('[Doc Voice] WebSocket readyState:', ws?.readyState)
     console.log('[Doc Voice] ReadyState meaning:',
@@ -438,16 +438,16 @@ export default function DocVoiceControls({ onTranscript, ensureChatOpen }) {
     wsRef.current = ws
 
     ws.onopen = () => {
-      console.log('[Doc Voice] ✅ WebSocket CONNECTED, readyState:', ws.readyState)
+      console.log('[Doc Voice] WebSocket CONNECTED, readyState:', ws.readyState)
     }
 
     ws.onerror = (error) => {
-      console.error('[Doc Voice] ❌ WebSocket ERROR:', error)
+      console.error('[Doc Voice] WebSocket ERROR:', error)
       setWarning('WebSocket connection failed. Check if gateway is running.')
     }
 
     ws.onclose = (event) => {
-      console.log('[Doc Voice] 🔌 WebSocket CLOSED:', event.code, event.reason)
+      console.log('[Doc Voice] WebSocket CLOSED:', event.code, event.reason)
     }
 
     ws.onmessage = event => {
@@ -480,7 +480,7 @@ export default function DocVoiceControls({ onTranscript, ensureChatOpen }) {
     }
 
     return () => {
-      console.log('[Doc Voice] 🧹 Cleanup: closing WebSocket')
+      console.log('[Doc Voice] Cleanup: closing WebSocket')
       ws.close()
       cleanupStream()
       cleanupVAD()
@@ -496,7 +496,7 @@ export default function DocVoiceControls({ onTranscript, ensureChatOpen }) {
         aria-label={isTranscribing ? 'Transcribing...' : isRecording ? 'Stop voice input' : 'Start voice input'}
         title={isTranscribing ? 'Thinking...' : isRecording ? 'Stop listening' : 'Ask Doc with your voice'}
       >
-        {isTranscribing ? '⏳' : isRecording ? 'REC' : 'MIC'}
+        {isTranscribing ? '...' : isRecording ? 'REC' : 'MIC'}
       </button>
       <div className="doc-voice-readout">
         {isRecording && <span className="doc-voice-status">Listening...</span>}

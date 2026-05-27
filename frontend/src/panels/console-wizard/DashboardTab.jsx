@@ -129,13 +129,13 @@ export default function DashboardTab({
                     <div className="wiz-controller-grid">
                         {detectedControllers.map((controller, idx) => (
                             <div key={idx} className="wiz-controller-card">
-                                <div className="wiz-controller-card__icon">🎮</div>
+                                <div className="wiz-controller-card__icon"><span className="material-symbols-outlined">sports_esports</span></div>
                                 <div className="wiz-controller-card__info">
                                     <span className="wiz-controller-card__name">{controller.name}</span>
                                     <span className="wiz-controller-card__details">
                                         {controller.manufacturer} • {controller.button_count} buttons
                                         {controller.has_profile && (
-                                            <span className="wiz-badge wiz-badge--success">✓ Profile</span>
+                                            <span className="wiz-badge wiz-badge--success">[OK] Profile</span>
                                         )}
                                     </span>
                                 </div>
@@ -147,7 +147,7 @@ export default function DashboardTab({
                 {autoConfigProgress && (
                     <div className="wiz-progress">
                         <div className="wiz-progress__info">
-                            <span>⚙️ {autoConfigProgress.status}</span>
+                            <span><span className="material-symbols-outlined" style={{fontSize:'1em',verticalAlign:'middle'}}>settings</span> {autoConfigProgress.status}</span>
                             <span>{autoConfigProgress.current} / {autoConfigProgress.total}</span>
                         </div>
                         <div className="wiz-progress__bar">

@@ -3,7 +3,7 @@ import PanelShell from '../_kit/PanelShell'
 import { chat as aiChat } from '../../services/aiClient'
 import { speak, stopSpeaking } from '../../services/ttsClient'
 import GunnerVoiceControls from './GunnerVoiceControls'
-// Design Decision (2025-11-29): Gunner voice uses the shared /ws/audio + /api/ai/chat pipeline—no panel-specific STT/TTS layers.
+// Design Decision (2025-11-29): Gunner voice uses the shared /ws/audio + /api/ai/chat pipeline--no panel-specific STT/TTS layers.
 import {
   listDevices as listDevicesApi,
   captureCalibrationPoint,
@@ -621,7 +621,7 @@ Example config you can modify:
 
 You have full access to the Arcade Assistant's safe file modification system.`
       const res = await aiChat({
-        provider: 'claude',
+        provider: 'gemini',
         panel: 'gunner',
         deviceId,
         messages: [
@@ -668,7 +668,7 @@ You have full access to the Arcade Assistant's safe file modification system.`
     (transcript) => {
       const text = (transcript || '').trim()
       if (!text) return
-      setChatMessages(m => [...m, { type: 'system', text: `🎙️ Heard: \"${text}\"` }])
+      setChatMessages(m => [...m, { type: 'system', text: `[MIC] Heard: \"${text}\"` }])
       const normalized = text.toLowerCase()
       const speakAck = (phrase) =>
         speak(phrase, { voice_profile: 'gunner' }).catch(err => console.error('[Gunner Voice] TTS failed:', err))
@@ -766,7 +766,7 @@ You have full access to the Arcade Assistant's safe file modification system.`
           </nav>
 
           <section className="gunner-retro-alert" data-purpose="alert-system" role="status" aria-live="polite">
-            <span className="icon">⚠</span>
+            <span className="icon">[WARNING]</span>
             <span>Critical Alert: Gun 2P low battery (20%)</span>
           </section>
 
@@ -793,7 +793,7 @@ You have full access to the Arcade Assistant's safe file modification system.`
             </div>
             <div className="panel-header-actions">
               <button className="chat-toggle" onClick={() => setChatOpen(o => !o)} aria-expanded={chatOpen} aria-controls="chat-panel">
-                <span>💬</span>
+                <span>[CHAT]</span>
                 <span>{chatOpen ? 'Close Chat' : 'Open Chat'}</span>
               </button>
             </div>
@@ -809,7 +809,7 @@ You have full access to the Arcade Assistant's safe file modification system.`
             <div className="gunner-engine-layout" data-purpose="content-grid">
               <section className="calibration-section">
                 <div className="section-title">
-                  <span>🕹️</span>
+                  <span>[STICK]</span>
                   <span>Engine Matrix</span>
                 </div>
 
@@ -831,7 +831,7 @@ You have full access to the Arcade Assistant's safe file modification system.`
 
               <section className="calibration-section">
                 <div className="section-title">
-                  <span>⚙️</span>
+                  <span>[GEAR]</span>
                   <span>Mode Controls</span>
                 </div>
 
@@ -913,7 +913,7 @@ You have full access to the Arcade Assistant's safe file modification system.`
             <div className="gunner-profiles-layout" data-purpose="profiles-grid">
               <aside className="calibration-section gunner-profiles-list-column">
                 <div className="section-title" ref={profilesSectionRef}>
-                  <span>🎮</span>
+                  <span>[PAD]</span>
                   <span>Profile List</span>
                 </div>
                 <p className="gunner-profiles-subtitle">Select and stage shooter profiles for your cabinet.</p>
@@ -931,7 +931,7 @@ You have full access to the Arcade Assistant's safe file modification system.`
                         className={`gunner-profile-card ${profileSelection === profile.game ? 'active' : ''}`}
                         onClick={() => handleProfileCardSelect(profile.game)}
                       >
-                        <span className="gunner-profile-card-icon" aria-hidden="true">🔫</span>
+                        <span className="gunner-profile-card-icon" aria-hidden="true">[GUN]</span>
                         <h3>{profile.game}</h3>
                         <p>Last Played: {formatProfileTimestamp(profile.updated_at || profile.created_at)}</p>
                       </button>
@@ -942,7 +942,7 @@ You have full access to the Arcade Assistant's safe file modification system.`
 
               <section className="calibration-section gunner-profiles-manager-column">
                 <div className="section-title">
-                  <span>🧩</span>
+                  <span>[PLUGIN]</span>
                   <span>Profile Manager</span>
                 </div>
 
@@ -975,7 +975,7 @@ You have full access to the Arcade Assistant's safe file modification system.`
                       onClick={handleLoadProfile}
                       disabled={profileStatus === 'loading' || !profileSelection}
                     >
-                      {profileStatus === 'loading' ? 'Loading…' : 'Load'}
+                      {profileStatus === 'loading' ? 'Loading...' : 'Load'}
                     </button>
                   </div>
                 </div>
@@ -1010,7 +1010,7 @@ You have full access to the Arcade Assistant's safe file modification system.`
                       <div>Points: {profileDetails.points?.length || 0}</div>
                       <div>Device: {selectedDevice?.name || 'N/A'}</div>
                       <div>
-                        Accuracy: {calibrationResult?.accuracy ? `${(calibrationResult.accuracy * 100).toFixed(1)}%` : '—'}
+                        Accuracy: {calibrationResult?.accuracy ? `${(calibrationResult.accuracy * 100).toFixed(1)}%` : '--'}
                       </div>
                     </div>
                   ) : (
@@ -1031,7 +1031,7 @@ You have full access to the Arcade Assistant's safe file modification system.`
                     onClick={handleSaveProfile}
                     disabled={calibState.points.length !== 9 || savingProfile}
                   >
-                    {savingProfile ? 'Saving…' : 'Save Profile'}
+                    {savingProfile ? 'Saving...' : 'Save Profile'}
                   </button>
                   <button
                     className="action-btn secondary"
@@ -1061,7 +1061,7 @@ You have full access to the Arcade Assistant's safe file modification system.`
             <div className="content-grid gunner-calibration-layout">
               <section className="calibration-section gunner-calibration-hud">
                 <div className="section-title">
-                  <span>🎯</span>
+                  <span>[TARGET]</span>
                   <span>Calibration Combat Deck</span>
                 </div>
 
@@ -1100,7 +1100,7 @@ You have full access to the Arcade Assistant's safe file modification system.`
                       <div><span>BL Signal</span><strong>{calibState.points[6] ? 'Locked' : 'Awaiting'}</strong></div>
                       <div><span>BR Signal</span><strong>{calibState.points[8] ? 'Locked' : 'Awaiting'}</strong></div>
                     </div>
-                    <p className="gunner-mini-footnote">Active Monitoring • Latency: {streaming ? 'Live stream' : 'Idle'}</p>
+                    <p className="gunner-mini-footnote">Active Monitoring - Latency: {streaming ? 'Live stream' : 'Idle'}</p>
                   </article>
 
                   <article className="gunner-mini-panel">
@@ -1116,7 +1116,7 @@ You have full access to the Arcade Assistant's safe file modification system.`
                       onClick={fetchDevices}
                       disabled={loading}
                     >
-                      {loading ? 'Scanning…' : 'Scan Hardware'}
+                      {loading ? 'Scanning...' : 'Scan Hardware'}
                     </button>
                   </article>
                 </div>
@@ -1159,13 +1159,13 @@ You have full access to the Arcade Assistant's safe file modification system.`
                 </div>
 
                 {calibState.error && (
-                  <div className="gunner-calibration-error">⚠ {calibState.error}</div>
+                  <div className="gunner-calibration-error">[WARNING] {calibState.error}</div>
                 )}
               </section>
 
               <section className="calibration-section gunner-calibration-console">
                 <div className="section-title">
-                  <span>🧠</span>
+                  <span>[AI]</span>
                   <span>Command Console</span>
                 </div>
 
@@ -1183,7 +1183,7 @@ You have full access to the Arcade Assistant's safe file modification system.`
                           <option key={device.id} value={device.id}>{device.name || device.id}</option>
                         ))}
                       </select>
-                      <button type="button" className="inline-refresh" onClick={fetchDevices} disabled={loading} aria-label="Refresh device list">↻</button>
+                      <button type="button" className="inline-refresh" onClick={fetchDevices} disabled={loading} aria-label="Refresh device list">[REFRESH]</button>
                     </div>
                   </div>
 
@@ -1220,14 +1220,14 @@ You have full access to the Arcade Assistant's safe file modification system.`
                 </div>
 
                 <div className="section-title gunner-profile-ops-title">
-                  <span>🗂️</span>
+                  <span>[FILES]</span>
                   <span>Profile Ops</span>
                 </div>
                 <div className="gunner-profiles-status-card">
                   <div>Selected Profile: {profileSelection || 'None'}</div>
                   <div>Saved Profiles: {profileOptions.length}</div>
                   <div>Points Captured: {calibState.points.length}</div>
-                  <div>Accuracy: {calibrationResult?.accuracy ? `${(calibrationResult.accuracy * 100).toFixed(1)}%` : '—'}</div>
+                  <div>Accuracy: {calibrationResult?.accuracy ? `${(calibrationResult.accuracy * 100).toFixed(1)}%` : '--'}</div>
                   <div>Status: {streaming ? 'Streaming' : (statusBanner || 'Idle')}</div>
                 </div>
                 <div className="action-buttons" style={{ marginTop: 12 }}>
@@ -1242,7 +1242,7 @@ You have full access to the Arcade Assistant's safe file modification system.`
                     onClick={handleLoadProfile}
                     disabled={profileStatus === 'loading' || !profileSelection}
                   >
-                    {profileStatus === 'loading' ? 'Loading…' : 'Load Selected'}
+                    {profileStatus === 'loading' ? 'Loading...' : 'Load Selected'}
                   </button>
                   <button
                     className="action-btn secondary"
@@ -1274,7 +1274,7 @@ You have full access to the Arcade Assistant's safe file modification system.`
               title="Close Chat"
               aria-label="Close chat panel"
             >
-              ×
+              X
             </button>
           </div>
           <div className="chat-messages" aria-live="polite" aria-label="Chat conversation">
@@ -1301,7 +1301,7 @@ You have full access to the Arcade Assistant's safe file modification system.`
                 onClick={() => sendChat(chatInput)}
                 disabled={!chatInput.trim()}
               >
-                ➤
+                >>
               </button>
             </div>
             <div style={{

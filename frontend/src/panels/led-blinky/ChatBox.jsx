@@ -109,7 +109,7 @@ export default function ChatBox() {
             opacity: latestAssistant && !loading ? 1 : 0.5
           }}
         >
-          {isSpeaking ? 'Playing…' : 'Play Last Reply'}
+          {isSpeaking ? 'Playing...' : 'Play Last Reply'}
         </button>
         <label
           style={{
@@ -171,13 +171,13 @@ export default function ChatBox() {
 
         {loading && (
           <div className="led-chatbox-loading" aria-label="Assistant is thinking">
-            <span>dY'- Thinking...</span>
+            <span>Thinking...</span>
           </div>
         )}
 
         {error && (
           <div className="led-chatbox-error" role="alert">
-            <span>�?O {error.message || 'Something went wrong. Please try again.'}</span>
+            <span>X {error.message || 'Something went wrong. Please try again.'}</span>
           </div>
         )}
       </div>

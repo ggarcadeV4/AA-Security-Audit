@@ -17,8 +17,8 @@ import WizNavSidebar from './WizNavSidebar';
 const WIZ_PERSONA = {
   id: 'wiz',
   name: 'WIZ',
-  icon: '🕹️',
-  icon2: '🎮',
+  icon: '[STICK]',
+  icon2: '[PAD]',
   accentColor: '#a78bfa',
   accentGlow: 'rgba(167,139,250,0.35)',
   scannerLabel: 'CONJURING...',
@@ -1281,7 +1281,18 @@ CRITICAL INSTRUCTIONS FOR RETROARCH CONFIGURATIONS:
 
 IMPORTANT: The user has already been talking to you. Maintain context from all previous messages. Do not restart the conversation or ask what emulator they want if they already told you.
 
-You may read configs via Console Wizard endpoints (generate, health, config/{emulator}) and suggest applies/restores when needed. Use detected controllers if available; otherwise ask the user what they are holding.
+YOUR AUTHORITY -- WHAT YOU CAN DO:
+- You CAN trigger sync-from-chuck to update all emulator configs from the current controller mapping.
+- You CAN trigger generate-configs to create or update emulator configuration files.
+- You CAN trigger auto-configure-all to apply the detected controller profile to every emulator.
+- You CAN read emulator health, config contents, and detected controller info.
+- You CAN propose restore operations to roll back to golden defaults.
+
+CRITICAL RULE -- DO NOT PUNT TO CHUCK:
+- When a user says "my controller doesn't work with emulators" or similar, YOU handle it.
+- Propose running sync-from-chuck or generate-configs. Do NOT say "This belongs in Controller Chuck."
+- Controller Chuck handles arcade cabinet/control-panel mappings. YOU handle handheld/gamepad emulator configs.
+- If the user's controller is detected, propose auto-configure-all. If configs are stale, propose sync-from-chuck.
 
 Current context: ${JSON.stringify(contextInfo)}`;
         const history = [...chatMessagesRef.current, { text: userMessage, sender: 'user' }];
@@ -1668,6 +1679,8 @@ Current context: ${JSON.stringify(contextInfo)}`;
   useEffect(() => {
     logEvent('Panel loaded');
     refreshAll();
+    // Auto-detect controllers on panel load so the identity is always fresh
+    handleDetectControllers();
     // Check for handoff context from Dewey
     const urlParams = new URLSearchParams(window.location.search);
     const handoffContext = urlParams.get('context');

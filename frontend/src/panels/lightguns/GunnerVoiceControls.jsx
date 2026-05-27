@@ -293,7 +293,7 @@ export default function GunnerVoiceControls({ onTranscript, disabled = false }) 
     if (isRecording) return 'Listening...'
     if (warning) return warning
     if (lastTranscript) {
-      const clipped = lastTranscript.length > 28 ? `${lastTranscript.slice(0, 28)}…` : lastTranscript
+      const clipped = lastTranscript.length > 28 ? `${lastTranscript.slice(0, 28)}...` : lastTranscript
       return `Last: "${clipped}"`
     }
     return ready ? 'Voice mic ready' : 'Voice mic offline'

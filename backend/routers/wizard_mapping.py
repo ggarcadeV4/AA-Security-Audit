@@ -1,10 +1,10 @@
-"""Wizard & Mapping Router ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â high-level virtual mapping logic.
+"""Wizard & Mapping Router -- high-level virtual mapping logic.
 
 Extracted from the monolithic controller.py during Phase 2 (Persona Split).
 Contains learn wizard, click-to-map, encoder state, wiring wizard,
 player identity, genre profiles, and MAME per-game fix endpoints.
 
-Mounted at: /api/local/controller  (same prefix ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â no frontend URL changes)
+Mounted at: /api/local/controller  (same prefix -- no frontend URL changes)
 """
 
 import json

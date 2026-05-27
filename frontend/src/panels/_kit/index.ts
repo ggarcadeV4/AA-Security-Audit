@@ -3,4 +3,8 @@ export { default as DiffPreview } from './DiffPreview'
 export { default as ApplyBar } from './ApplyBar'
 export * from './ActionEnvelope'
 export * from './useAIAction'
+export { DiagnosisToggle } from './DiagnosisToggle'
+export { ExecutionCard } from './ExecutionCard'
+export { ContextChips } from './ContextChips'
+export { MicButton } from './MicButton'
 

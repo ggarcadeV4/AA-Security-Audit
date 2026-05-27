@@ -48,7 +48,7 @@ export const ExecutionCard = memo(function ExecutionCard({
             <p className="exec-card__display">{proposal?.display ?? 'Unknown action'}</p>
 
             {error && (
-                <p className="exec-card__error" role="alert">⚠️ {error}</p>
+                <p className="exec-card__error" role="alert">[WARNING] {error}</p>
             )}
 
             <div className="exec-card__actions">
@@ -59,7 +59,7 @@ export const ExecutionCard = memo(function ExecutionCard({
                     disabled={confirming || loading}
                     aria-label="Execute proposed fix"
                 >
-                    {confirming ? '⏳ Applying…' : '✅ EXECUTE'}
+                    {confirming ? 'Applying...' : 'EXECUTE'}
                 </button>
                 <button
                     type="button"
@@ -68,7 +68,7 @@ export const ExecutionCard = memo(function ExecutionCard({
                     disabled={confirming || loading}
                     aria-label="Cancel proposed fix"
                 >
-                    ✕ CANCEL
+                    X CANCEL
                 </button>
             </div>
         </div>

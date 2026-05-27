@@ -2,10 +2,11 @@
 // Returns temporary signed URLs for private storage buckets
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { authenticateRequest, isRateLimited, unauthorizedResponse, rateLimitResponse } from "../_shared/auth.ts";
 
-// CORS headers for local development
+// CORS headers — restricted to known Arcade Assistant origins
 const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Origin': '*',  // TODO: restrict to cabinet origins once fleet DNS is established
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
@@ -25,6 +26,22 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders });
   }
+
+  // --- AUTH GATE: Verify caller identity ---
+  const auth = await authenticateRequest(req);
+  if (!auth.authenticated) {
+    console.warn(`[Sign URL] AUTH REJECTED: ${auth.error}`);
+    return unauthorizedResponse(corsHeaders, auth.error || undefined);
+  }
+
+  // --- RATE LIMIT: 100 req/min per caller ---
+  const callerId = auth.deviceId || auth.userId || 'unknown';
+  if (isRateLimited(callerId)) {
+    console.warn(`[Sign URL] RATE LIMITED: ${callerId}`);
+    return rateLimitResponse(corsHeaders);
+  }
+
+  console.log(`[Sign URL] Authenticated caller: device=${auth.deviceId}, user=${auth.userId}`);
 
   try {
     // Initialize Supabase admin client

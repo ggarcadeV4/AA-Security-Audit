@@ -1,5 +1,5 @@
-﻿# G&G Arcade — Google API Credits & Billing Knowledge Base
-**Last Updated:** 2026-05-08  
+# G&G Arcade — Google API Credits & Billing Knowledge Base
+**Last Updated:** 2026-05-27  
 **Maintained By:** Greg Ferguson  
 **Purpose:** Canonical reference for all AI agents managing the Arcade Assistant project's Google Cloud billing, API credits, and subscription benefits.
 
@@ -300,3 +300,66 @@ When the $1,000 Firebase credit runs out:
 6. **Context A rules apply** — this is the Arcade Assistant context. STRICTLY FORBIDDEN from accessing "G&G Arcade Website" resources (Supabase ref `asceipzpbqezwjtwvryi`)
 7. **The $45/month Dev Program credit is NOT wasted** — it can still serve other projects on "My Billing Account" or be redirected in the future
 8. **If burn rate exceeds $95/month**, alert the user — the $1,000 credit would be consumed before expiration at that rate
+
+---
+
+## 11. Ultra Sunset Transition Strategy (Added 2026-05-27)
+
+### Background
+The Google Workspace **AI Ultra Access** add-on is being sunset **July 7, 2026**. Users auto-transition to **AI Expanded Access** (~$24/user/month). Key tools removed: Flow, Antigravity IDE access (becomes free/Pro tier), Gemini CLI (deprecated June 18 for individuals), Code Assist plugins.
+
+### Credit Retention Analysis
+
+| Credit Type | Survives Sunset? | Rationale |
+|---|---|---|
+| **$1,000 GenAI App Builder (Credit 1)** | ✅ YES | Tied to Firebase Payment billing account, not subscription tier. Expires March 24, 2027 regardless. |
+| **$1,000 Firebase Credit (Credit 5)** | ✅ YES | Same — billing account credit with fixed expiry. |
+| **$45/month Dev Program** | ✅ YES | Separate subscription (grandfathered Developer Program Premium). Not tied to AI Ultra. |
+| **$500 Certification Bonus** | ⚠️ CONDITIONAL | Requires active Developer Program subscription through Sept 23, 2026. Verify that AI Expanded Access still qualifies. |
+| **$100/month recurring (Ultra perk)** | ❌ NO | Dies with the Ultra plan on July 7. Last credit drop: June 2026 billing cycle. |
+| **$10 AI Studio Prepay** | ✅ YES | Separate prepay balance. |
+
+### Post-Sunset Plan (User Approved 2026-05-27)
+
+**Decision: Let it sunset. Save ~$180/month.**
+
+1. **Account A (gandgarcade.net)** drops to AI Expanded Access (~$30/month)
+2. **All existing credits stay** on Firebase Payment billing account (~$1,545+ total)
+3. **Arcade Assistant API** continues using same API key, same billing, same credits
+4. **Antigravity IDE access** drops to Pro-level compute limits (baseline quota, 5-hour refresh)
+5. **Developer Program** stays active for $45/month credits + $500 bonus eligibility
+6. **No new consumer subscription** needed unless Pro compute limits prove insufficient
+
+### Runway Projection
+
+| Scenario | Monthly Burn | Runway from $1,545 |
+|---|---|---|
+| Dev only (current) | ~$0.85 | 1,800+ months |
+| Soft launch (10K conversations) | ~$9 | ~172 months |
+| Production (50K conversations) | ~$45 | ~34 months |
+| Heavy (100K conversations) | ~$90 | ~17 months |
+
+### Consumer Ultra Consideration
+If Pro-level Antigravity compute limits prove insufficient post-build:
+- Consumer Ultra ($99/month) gives 5x Pro limits + $40/month Cloud credits
+- Consumer credits CAN be used for business projects (no ToS restriction)
+- Decision deferred until Arcade Assistant build is complete
+
+### Automated Tracking
+Credit balance and runway are tracked locally via:
+```powershell
+# View current status
+.\scripts\api-credit-tracker.ps1
+
+# Update after checking Cloud Console
+.\scripts\api-credit-tracker.ps1 -Balance 1500 -MonthlyBurn 12
+
+# Tracked in: logs/credit-status.json
+```
+
+### Key Actions
+1. ❌ **DO NOT close the Cloud Billing account** — credits are forfeited on closure
+2. ✅ **Let the plan auto-transition** on July 7 — don't manually cancel
+3. ✅ **Verify $500 bonus eligibility** — confirm AI Expanded Access qualifies for Developer Program
+4. ✅ **Check billing dashboard monthly** — run `api-credit-tracker.ps1`
+5. ✅ **Email gdp-premium-support@google.com** if credit types are unclear

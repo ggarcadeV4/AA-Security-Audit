@@ -48,8 +48,10 @@ When proposing a write action, always output a structured action block BEFORE yo
 ```action
 {
   "action": "mapping_override",
-  "display": "Remap [BUTTON] → Pin [NUMBER]",
-  "payload": { "control_key": "[key]", "pin": [number], "source": "chuck_ai" }
+  "endpoint": "/api/local/controller/profiles/mapping-override",
+  "display": "Remap [BUTTON] -> Pin [NUMBER]",
+  "description": "Brief human-readable summary of what this fix does",
+  "payload": { "control_key": "[key]", "pin": [number], "source": "chuck_ai", "confirmed_by": "user" }
 }
 ```
 

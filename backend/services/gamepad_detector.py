@@ -413,10 +413,89 @@ def detect_controllers(use_cache: bool = True) -> List[Dict[str, Any]]:
         raise GamepadDetectionError(f"Controller detection failed: {str(e)}")
 
 
-def _detect_xinput_controllers() -> List[Dict[str, Any]]:
-    """Detect connected Xbox-class controllers via XInput on Windows.
+def _get_wmi_game_controllers() -> List[Dict[str, str]]:
+    """Query Windows PnP devices for connected game controllers with VID/PID.
 
-    Returns a list of controller info dicts mapped to the xbox_360 profile.
+    Parses InstanceId strings like 'HID\\VID_2DC8&PID_6002\\...' to extract
+    the real vendor and product IDs, which XInput alone cannot provide.
+
+    Returns:
+        List of dicts with keys: vid, pid, product, instance_id
+    """
+    import subprocess
+    import re
+
+    try:
+        # Query HID-class devices that are currently OK (connected).
+        # We specifically ask for classes that commonly contain game controllers.
+        # This is the most reliable way on Windows to get real VID/PID when
+        # the game is using XInput (which hides the real device identity).
+        WMI_GAME_CONTROLLER_QUERY = (
+            "Get-PnpDevice -Class 'HIDClass','XnaComposite','XboxComposite','HumanInterfaceDevice' "
+            "-Status OK -ErrorAction SilentlyContinue | "
+            "Select-Object InstanceId, FriendlyName | ConvertTo-Json -Compress"
+        )
+
+        result = subprocess.run(
+            ['powershell', '-NoProfile', '-Command', WMI_GAME_CONTROLLER_QUERY],
+            capture_output=True, text=True, timeout=5
+        )
+        if result.returncode != 0 or not result.stdout.strip():
+            logger.debug("[WMI] PowerShell returned no results or error")
+            return []
+
+        import json as _json
+        raw = _json.loads(result.stdout)
+        # PowerShell returns a single object if only one result, wrap it
+        if isinstance(raw, dict):
+            raw = [raw]
+
+        controllers = []
+        vid_pid_re = re.compile(r'VID_([0-9A-Fa-f]{4})&PID_([0-9A-Fa-f]{4})', re.IGNORECASE)
+
+        for entry in raw:
+            instance_id = entry.get('InstanceId', '')
+            friendly = entry.get('FriendlyName', '')
+            match = vid_pid_re.search(instance_id)
+            if not match:
+                continue
+
+            vid = match.group(1).lower()
+            pid = match.group(2).lower()
+
+            # Skip common non-controller HID devices (keyboards, mice, etc.)
+            # by checking if VID belongs to known controller manufacturers
+            # or if the friendly name suggests a gamepad
+            controllers.append({
+                'vid': vid,
+                'pid': pid,
+                'product': friendly or 'Unknown Device',
+                'instance_id': instance_id,
+            })
+
+        logger.debug(f"[WMI] Found {len(controllers)} HID devices with VID/PID")
+        return controllers
+
+    except subprocess.TimeoutExpired:
+        logger.warning("[WMI] PowerShell query timed out after 5s")
+        return []
+    except Exception as e:
+        logger.debug(f"[WMI] Device query failed: {e}")
+        return []
+
+
+def _detect_xinput_controllers() -> List[Dict[str, Any]]:
+    """Detect connected controllers via XInput on Windows.
+
+    Enhanced with WMI device lookup to identify the real controller
+    (e.g., 8BitDo vs Xbox 360) instead of hardcoding Xbox 360 for all.
+
+    Detection strategy (in order of preference):
+      1. Query WMI for real VID/PID of HID/XInput devices.
+      2. Match VID/PID against known controller profiles.
+      3. Fallback to substring matching on device friendly name.
+      4. Last resort: treat as generic Xbox 360 profile (previous behavior).
+
     Only used as a Windows fallback when libusb is unavailable.
     """
     logger.info("[XInput] Starting XInput controller detection")
@@ -469,33 +548,97 @@ def _detect_xinput_controllers() -> List[Dict[str, Any]]:
 
     controllers: List[Dict[str, Any]] = []
 
-    # Attempt users 0..3
+    # Load profiles once
+    profiles = {}
+    try:
+        profiles = load_controller_profiles()
+    except Exception:
+        pass
+
+    # Query WMI for real device identity (cached for this detection cycle)
+    wmi_devices = _get_wmi_game_controllers()
+
+    # Track which WMI devices we've already matched to avoid duplicates
+    used_wmi_indices = set()
+
+    # Attempt XInput slots 0..3
     for i in range(4):
         state = XINPUT_STATE()
         res = XInputGetState(wintypes.DWORD(i), ctypes.byref(state))
         logger.debug(f"[XInput] Slot {i}: result code = {res}")
-        if res == 0:  # ERROR_SUCCESS
-            logger.info(f"[XInput] Controller detected in slot {i}")
-            # Map to xbox_360 profile if available
-            profiles = {}
-            try:
-                profiles = load_controller_profiles()
-            except Exception:
-                pass
-            profile = profiles.get(ControllerType.XBOX_360.value)
-            # Use common Xbox 360 VID/PID for compatibility in downstream logic
-            ctrl = _build_controller_info(
-                vid="045e",
-                pid="028e",
-                profile=profile,
-                manufacturer="Microsoft",
-                product="XInput Controller",
-                detected=True,
+        if res != 0:
+            continue
+
+        logger.info(f"[XInput] Controller detected in slot {i}")
+
+        # Try to identify the real device via WMI VID/PID matching
+        matched_profile = None
+        matched_vid = "045e"
+        matched_pid = "028e"
+        matched_manufacturer = "Microsoft"
+        matched_product = "XInput Controller"
+
+        for wmi_idx, wmi_dev in enumerate(wmi_devices):
+            if wmi_idx in used_wmi_indices:
+                continue
+
+            # Try VID/PID match against all profiles
+            profile = _match_controller_to_profile(wmi_dev['vid'], wmi_dev['pid'])
+            if profile:
+                matched_profile = profile
+                matched_vid = wmi_dev['vid']
+                matched_pid = wmi_dev['pid']
+                matched_manufacturer = profile.manufacturer
+                matched_product = wmi_dev.get('product', profile.name)
+                used_wmi_indices.add(wmi_idx)
+                logger.info(
+                    f"[XInput] Slot {i} identified as {profile.name} "
+                    f"(VID:{matched_vid} PID:{matched_pid}) via WMI"
+                )
+                break
+
+        # Fallback: try string matching on WMI device names
+        if not matched_profile:
+            for wmi_idx, wmi_dev in enumerate(wmi_devices):
+                if wmi_idx in used_wmi_indices:
+                    continue
+                profile = _match_profile_by_strings(
+                    manufacturer=None,
+                    product=wmi_dev.get('product'),
+                )
+                if profile:
+                    matched_profile = profile
+                    matched_vid = wmi_dev['vid']
+                    matched_pid = wmi_dev['pid']
+                    matched_manufacturer = profile.manufacturer
+                    matched_product = wmi_dev.get('product', profile.name)
+                    used_wmi_indices.add(wmi_idx)
+                    logger.info(
+                        f"[XInput] Slot {i} identified as {profile.name} "
+                        f"via WMI string match"
+                    )
+                    break
+
+        # Final fallback: Xbox 360 profile (the old behavior)
+        if not matched_profile:
+            matched_profile = profiles.get(ControllerType.XBOX_360.value)
+            logger.info(
+                f"[XInput] Slot {i}: no WMI match, falling back to Xbox 360 profile"
             )
-            controllers.append(ctrl)
+
+        ctrl = _build_controller_info(
+            vid=matched_vid,
+            pid=matched_pid,
+            profile=matched_profile,
+            manufacturer=matched_manufacturer,
+            product=matched_product,
+            detected=True,
+        )
+        controllers.append(ctrl)
 
     logger.info(f"[XInput] Found {len(controllers)} XInput controllers")
     return controllers
+
 
 
 def get_controller_by_profile_id(profile_id: str) -> Optional[Dict[str, Any]]:

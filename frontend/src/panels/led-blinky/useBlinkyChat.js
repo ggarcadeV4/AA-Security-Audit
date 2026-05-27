@@ -154,7 +154,7 @@ export function useBlinkyChat() {
       const toolCalls = contentArray.filter(c => c.type === 'tool_use')
       const textBlock = contentArray.find(c => c.type === 'text')
 
-      // Convert native tool calls → command format for commandExecutor
+      // Convert native tool calls -> command format for commandExecutor
       const commands = toolCalls.map(tc => ({
         action: tc.name,
         ...tc.input

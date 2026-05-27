@@ -180,12 +180,19 @@ class ConsoleWizardManager:
                 target_files.append(rel_target or str(target_path))
 
                 # CRITICAL: Also apply to the actual emulator config file (99.9% automation)
-                real_config_path = self._apply_to_emulator_config(
-                    info.type, mapping, info, backup=True
-                )
-                if real_config_path:
-                    logger.info(f"Applied {info.type} mapping to real config: {real_config_path}")
-                    target_files.append(real_config_path)
+                try:
+                    real_config_path = self._apply_to_emulator_config(
+                        info.type, mapping, info, backup=True
+                    )
+                    if real_config_path:
+                        logger.info(f"Applied {info.type} mapping to real config: {real_config_path}")
+                        target_files.append(real_config_path)
+                except Exception as apply_exc:
+                    # Log the error but do not crash the batch -- the JSON mapping
+                    # was already written to the sanctioned tree above.
+                    logger.warning(
+                        f"Failed to apply {info.type} mapping to real config: {apply_exc}"
+                    )
 
             if backup_path:
                 backups.append(self._relative_or_none(backup_path) or str(backup_path))
@@ -459,39 +466,65 @@ class ConsoleWizardManager:
     ) -> Optional[str]:
         """
         Apply mapping to the actual emulator config file (e.g., mame.ini, retroarch.cfg).
+
+        Resolution order for config path:
+          1. EmulatorInfo.config_path (from discovery -- already absolute)
+          2. DEFAULT_CONFIG_PATHS resolved against drive letter root
+          3. Glob-based fallback for version-pinned paths (e.g., cemu_*)
+
         Returns the relative path of the config file if successful, None if skipped/failed.
         """
-        # Use discovered config_path from EmulatorInfo (already absolute path)
-        # This is more reliable than DEFAULT_CONFIG_PATHS since it's based on actual discovery
+        import glob as _glob
+        import os
+
         config_path = None
+
+        # --- Step 1: Try discovered config_path from EmulatorInfo ---
         if info.config_path:
-            config_path = Path(info.config_path) if isinstance(info.config_path, str) else info.config_path
-        
-        # Fallback to DEFAULT_CONFIG_PATHS resolved against drive letter root
-        if not config_path or not config_path.exists():
+            candidate = Path(info.config_path) if isinstance(info.config_path, str) else info.config_path
+            if candidate.exists():
+                config_path = candidate
+
+        # --- Step 2: Fallback to DEFAULT_CONFIG_PATHS ---
+        if not config_path:
             config_hint = controller_cascade.DEFAULT_CONFIG_PATHS.get(emulator_type.lower())
             if config_hint:
-                # Check if path starts with ~ (user profile path)
                 config_hint_str = str(config_hint)
                 if config_hint_str.startswith("~"):
-                    import os
-                    config_path = Path(os.path.expanduser(config_hint_str))
+                    resolved = Path(os.path.expanduser(config_hint_str))
                 else:
-                    # Resolve against drive letter root, not project folder
                     drive_letter_root = Path(self.drive_root.drive + "\\") if self.drive_root.drive else self.drive_root
-                    config_path = drive_letter_root / config_hint
+                    resolved = drive_letter_root / config_hint
+                if resolved.exists():
+                    config_path = resolved
+                else:
+                    # --- Step 3: Glob-based fallback for version-pinned paths ---
+                    # e.g., "LaunchBox/Emulators/cemu_1.26.2/settings.xml"
+                    # becomes "LaunchBox/Emulators/cemu*/settings.xml"
+                    parent_str = str(resolved.parent)
+                    # Check if the parent folder name contains a version pattern
+                    parent_name = resolved.parent.name
+                    base_name = resolved.name
+                    if any(c.isdigit() for c in parent_name):
+                        # Strip version suffix: "cemu_1.26.2" -> "cemu*"
+                        prefix = parent_name.split("_")[0] if "_" in parent_name else parent_name.rstrip("0123456789.-")
+                        glob_parent = str(resolved.parent.parent / (prefix + "*"))
+                        glob_pattern = str(Path(glob_parent) / base_name)
+                        matches = sorted(_glob.glob(glob_pattern))
+                        if matches:
+                            config_path = Path(matches[-1])  # pick latest version
+                            logger.info(f"Glob-resolved {emulator_type} config: {config_path}")
+
+                    # If glob didn't help, allow creating a new file at the resolved path
+                    if not config_path:
+                        config_path = resolved
 
         if not config_path:
             logger.warning(f"No config path for {emulator_type}, skipping real config write")
             return None
 
-        # Check if path exists
-        if not config_path.exists():
-            logger.warning(f"Config path does not exist: {config_path}, skipping")
-            return None
-
-        # Sanctioned path check: use drive letter root for emulator paths
-        # since emulators are at A:\Emulators, not A:\Arcade Assistant Local\Emulators
+        # --- Sanctioned path check ---
+        # Use drive letter root since emulators live outside the project folder
         drive_letter_root = Path(self.drive_root.drive + "\\") if self.drive_root.drive else self.drive_root
         if not is_allowed_file(config_path, drive_letter_root, self.sanctioned_paths):
             # Also try relative to project folder for configs inside project
@@ -499,8 +532,17 @@ class ConsoleWizardManager:
                 logger.warning(f"Config path not sanctioned: {config_path}, skipping")
                 return None
 
-        # Determine format and call appropriate apply function
-        format_hint = info.config_format.lower() if info.config_format else "ini"
+        # --- Determine config format ---
+        # Priority: profile JSON's config_format > info.config_format > default "ini"
+        profile = self._load_profile(emulator_type)
+        format_hint = "ini"
+        if profile and profile.get("config_format"):
+            format_hint = profile["config_format"].lower()
+        elif info.config_format:
+            format_hint = info.config_format.lower()
+
+        # --- Ensure parent directory exists (allow creating new config files) ---
+        config_path.parent.mkdir(parents=True, exist_ok=True)
 
         try:
             if emulator_type.lower() == "teknoparrot":
@@ -517,8 +559,18 @@ class ConsoleWizardManager:
                     drive_root=self.drive_root,
                     backup_on_write=backup,
                 )
-            elif format_hint in ("cfg", "ini"):
-                # Use INI writer for RetroArch, Dolphin, etc.
+            elif format_hint in ("cfg",):
+                # Use CFG writer (quoted strings) for RetroArch
+                writer = controller_cascade.CONFIG_WRITERS.get("cfg")
+                if writer:
+                    writer(
+                        config_path,
+                        mapping=mapping,
+                        drive_root=self.drive_root,
+                        backup_on_write=backup,
+                    )
+            elif format_hint in ("ini",):
+                # Use INI writer (unquoted) for Dolphin, DuckStation, etc.
                 writer = controller_cascade.CONFIG_WRITERS.get("ini")
                 if writer:
                     writer(
@@ -528,7 +580,7 @@ class ConsoleWizardManager:
                         backup_on_write=backup,
                     )
             else:
-                # Try to use the appropriate writer based on format
+                # Use the format-specific writer (xml, yaml, toml, json)
                 writer = controller_cascade.CONFIG_WRITERS.get(format_hint)
                 if writer:
                     writer(
@@ -538,7 +590,7 @@ class ConsoleWizardManager:
                         backup_on_write=backup,
                     )
                 else:
-                    logger.warning(f"No writer for format {format_hint}, skipping")
+                    logger.warning(f"No writer for format '{format_hint}', skipping {emulator_type}")
                     return None
 
             rel_path = self._relative_or_none(config_path)

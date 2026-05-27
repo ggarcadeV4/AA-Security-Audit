@@ -178,7 +178,7 @@ export async function executeLEDCommand(command, context) {
         }
 
         const result = await assignLEDCalibration(payload)
-        showToast?.(`Assigned ${logical_button} → ${device_id} ch${channel}`, 'success')
+        showToast?.(`Assigned ${logical_button} -> ${device_id} ch${channel}`, 'success')
         console.log('[CommandExecutor] Channel assigned:', result)
 
         // Reload channel mappings to show the update

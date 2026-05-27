@@ -31,7 +31,7 @@ const PLAYER_DEFS = [
 ];
 
 const DIRECTIONS = ['up', 'down', 'left', 'right'];
-const DIR_SYMBOLS = { up: '↑', down: '↓', left: '←', right: '→' };
+const DIR_SYMBOLS = { up: 'UP', down: 'DN', left: 'LT', right: 'RT' };
 
 /** Parse a control key like "p1.button3" → { player: 'p1', type: 'button', num: 3 } */
 function parseControlKey(key) {
@@ -344,7 +344,7 @@ export default function MappingOverlay({ onClose, onSaved, latestInput }) {
               {encoderInfo.board} ({encoderInfo.mode})
             </span>
           )}
-          <button className="mapping-close-btn" onClick={handleClose}>✕ Close</button>
+          <button className="mapping-close-btn" onClick={handleClose}>X Close</button>
         </div>
       </div>
 
@@ -352,7 +352,7 @@ export default function MappingOverlay({ onClose, onSaved, latestInput }) {
       {phase === 'error' && (
         <div className="mapping-instruction" style={{ borderColor: 'rgba(255,80,80,0.4)' }}>
           <div className="mapping-instruction-text" style={{ color: '#ff6b6b' }}>
-            ⚠️ {errorMsg || 'Something went wrong'}
+            [WARNING] {errorMsg || 'Something went wrong'}
           </div>
           <button className="mapping-action-btn" onClick={startWizard} style={{ marginTop: '0.8rem' }}>
             Retry
@@ -377,7 +377,7 @@ export default function MappingOverlay({ onClose, onSaved, latestInput }) {
             </div>
             {modeWarning && (
               <div style={{ fontSize: '0.75rem', color: '#ffb347', marginTop: '0.4rem' }}>
-                ⚠ {modeWarning}
+                [WARNING] {modeWarning}
               </div>
             )}
           </div>
@@ -405,22 +405,22 @@ export default function MappingOverlay({ onClose, onSaved, latestInput }) {
             </>
           ) : phase === 'saved' ? (
             <>
-              <h3>✅ Controls Saved!</h3>
+              <h3>[OK] Controls Saved!</h3>
               <p>{chuckPrompt}</p>
               {saveResult?.mame_config?.status === 'success' && (
                 <p style={{ color: '#4cff8e', fontSize: '0.8rem', marginTop: '0.3rem' }}>
-                  ✓ MAME config updated
+                  [OK] MAME config updated
                 </p>
               )}
               {saveResult?.teknoparrot_config?.profiles_updated > 0 && (
                 <p style={{ color: '#4cff8e', fontSize: '0.8rem' }}>
-                  ✓ TeknoParrot: {saveResult.teknoparrot_config.profiles_updated} profiles updated
+                  [OK] TeknoParrot: {saveResult.teknoparrot_config.profiles_updated} profiles updated
                 </p>
               )}
             </>
           ) : (
             <>
-              <h3>🎉 All Controls Mapped!</h3>
+              <h3>All Controls Mapped!</h3>
               <p>{capturedCount} controls captured. Click "Save All" to write changes.</p>
             </>
           )}
@@ -464,7 +464,7 @@ export default function MappingOverlay({ onClose, onSaved, latestInput }) {
         )}
         {phase === 'complete' && (
           <>
-            <button className="mapping-action-btn" onClick={undoCapture}>← Back</button>
+            <button className="mapping-action-btn" onClick={undoCapture}>&lt; Back</button>
             <button className="mapping-action-btn primary" onClick={saveAllMappings}>
               Save All ({capturedCount} controls)
             </button>
