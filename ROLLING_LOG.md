@@ -1,5 +1,81 @@
 # ROLLING LOG
 
+## 2026-05-30 (Nova Architect Session — Chuck V2 Audit + Batch 1 P0 Fixes)
+
+**Session:** May 30 Afternoon (3:00 PM - 4:23 PM EDT)
+**Project:** Arcade Assistant (AI-Hub context, Supabase zlkhsxacfyxsctqpvbsh)
+**Agent:** Nova (Architect) + Claude Code (Auditor) + Codex (Implementer)
+**Branch:** `master` (local repo) + `codex/2026-04-23-baseline` (W: drive)
+
+**Net Progress:** Transitioned from V1 safety sweep to V2 production readiness.
+Established reversed workflow (Claude Code audits, Codex implements) for
+hardware-heavy Chuck panel. Claude Code produced a 551-line production audit
+with 24 findings, correcting 5 false claims in the architect's prompt against
+live W: drive code. Codex implemented Batch 1 (4 P0 fixes) in under 20 minutes.
+Detection catalog migrated from hardcoded Python to JSON, arbitrary file write
+locked down, generic HID fallback added, and cabinet board identity reconciled.
+
+### V1 Sweep Closed (Earlier This Session)
+
+All 9 panels received constitution + voice-write guards + evidence packs.
+Gunner (panel 8) and Doc (panel 9) completed, reviewed, and Codex-verified.
+
+### Chuck V2 Production Audit
+
+Claude Code (auditor role) read the entire Chuck codebase on W: drive and
+produced `docs/audits/panels/controller-chuck-v2-audit.md` (551 lines).
+
+Key findings:
+- 24 total findings: 4 P0, 12 P1, 8 P2
+- Drive duplication FAILS today for a different encoder board
+- MAME config generation WORKS end-to-end
+- Physical input detection WORKS (keyboard + gamepad)
+- Only MAME is wired for config generation; FlyCast/Model2/Supermodel/Demul
+  have no writer
+- An arbitrary file write endpoint existed with ZERO guards (F-04)
+- known_encoders.json was never loaded by any code (F-02)
+- The cabinet's own board (d209:1601) was not in the detection catalog (F-05)
+
+Critical prompt correction: 5 of 12 "known issues" in the architect's prompt
+were FALSE on the live code. Claude Code treated the prompt as hypothesis and
+verified everything against the live tree. This validated the workflow reversal.
+
+### Batch 1 P0 Fixes (Codex)
+
+| Fix | Result |
+|-----|--------|
+| F-04 Security | apply_config locked down: scope + voice + write-kill-switch + path containment + extension allowlist + dry_run default |
+| F-02 Catalog | KNOWN_BOARDS migrated to known_encoders.json (15 boards), loader at module init |
+| F-01 Fallback | unknown_hid_encoder fallback for unrecognized HID devices |
+| F-05 Identity | d209:1601 added as Ultimarc AimTrak (researched via DeviceKB/DeviceHunt) |
+
+Verification: 26 detection tests passing, py_compile clean, security probes
+passed. One pre-existing test_board_sanity failure left alone (out of scope).
+
+### Workflow Decisions
+
+- Reversed the multi-agent pipeline for Chuck: Claude Code audits, Codex codes
+  (because of C++ and hardware elements)
+- User confirmed: Controller Chuck first, then Vicky Voice, then per-panel
+  punch list
+- User willing to spend multiple days on Chuck — it is the highest-leverage
+  panel (cuts cabinet build time by 2-3 hours)
+- User has an encoder board available for live hardware testing
+
+### State of the Union
+
+- **Completed**: V1 safety sweep (all 9 panels), Chuck V2 audit, Batch 1 P0s
+- **Next Session**: Chuck V2 Batch 2 (F-03 multi-emulator generation,
+  F-07 MAME path divergence), then P1 sweep (12 items)
+- **After Chuck**: Vicky Voice V2 production readiness
+- **Blocked**: Branch merge (24 conflicts on codex/2026-04-23-baseline)
+- **Open**: OBS/screen capture setup, mobile interface concept
+- **Hardware**: Encoder board available for live testing next session
+- **Key User Quote**: "If we get controller check correct, my build time is
+  cut nearly in half, actually it's cut into a third."
+
+---
+
 ## 2026-05-30 (Nova Architect Session — V1 Sweep Complete, All 9 Panels)
 
 **Session:** May 30 Morning-Afternoon (12:49 PM - 3:00 PM EDT)
