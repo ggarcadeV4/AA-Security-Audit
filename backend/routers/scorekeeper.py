@@ -35,6 +35,7 @@ from ..services.score_tracking import (
     get_score_tracking_service,
 )
 from ..services.cabinet_identity import load_cabinet_identity
+from ..services.controller_shared import reject_voice_write
 
 # Initialize structured logger
 logger = structlog.get_logger(__name__)
@@ -900,6 +901,7 @@ async def get_scores_by_game(request: Request):
 @router.post("/undo")
 async def undo_last_change(request: Request, payload: Optional[ScorekeeperUndoRequest] = Body(default=None)):
     """Revert scorekeeper state using the most recent snapshot."""
+    reject_voice_write(request)
     require_scorekeeper_scope(request, ["backup", "state", "local"])
 
     drive_root = request.app.state.drive_root
@@ -949,6 +951,7 @@ async def undo_last_change(request: Request, payload: Optional[ScorekeeperUndoRe
 @router.post("/restore")
 async def restore_scorekeeper_state(request: Request, payload: ScorekeeperRestoreRequest):
     """Restore scorekeeper state from a specific snapshot file."""
+    reject_voice_write(request)
     require_scorekeeper_scope(request, ["backup", "state", "local"])
 
     drive_root = request.app.state.drive_root
@@ -1150,6 +1153,7 @@ async def apply_score_submit(request: Request, score_data: ScoreSubmit):
     - frontend_source (launchbox/retrofe/pegasus/etc)
     - game (title) + optional game_id/system/platform
     """
+    reject_voice_write(request)
     try:
         # Validate scope header
         require_scope(request, "state")
@@ -1325,6 +1329,7 @@ async def apply_score_submit(request: Request, score_data: ScoreSubmit):
 @router.post("/submit")
 async def submit_score_alias(request: Request, score_data: ScoreSubmit):
     """Compatibility alias for score submission (routes to /submit/apply)."""
+    reject_voice_write(request)
     return await apply_score_submit(request, score_data)
 
 @router.get("/coverage")
@@ -1353,6 +1358,7 @@ class ScoreAttemptReviewRequest(BaseModel):
 
 @router.post("/attempts/{attempt_id}/review")
 async def review_score_attempt(request: Request, attempt_id: str, review: ScoreAttemptReviewRequest):
+    reject_voice_write(request)
     require_scope(request, "state")
     drive_root = request.app.state.drive_root
     service = get_score_tracking_service(drive_root)
@@ -1501,6 +1507,7 @@ async def _apply_tournament_create_impl(
 @router.post("/tournaments/create/apply")
 async def apply_tournament_create(request: Request, tournament_data: TournamentCreate):
     """Apply tournament creation"""
+    reject_voice_write(request)
     try:
         return await _apply_tournament_create_impl(request, tournament_data, source="standard")
     except HTTPException:
@@ -1511,6 +1518,7 @@ async def apply_tournament_create(request: Request, tournament_data: TournamentC
 @router.post("/tournament/create")
 async def legacy_tournament_create(request: Request, payload: LegacyTournamentCreate):
     """Backward compatible create endpoint (name+size) used by legacy acceptance tests."""
+    reject_voice_write(request)
     try:
         player_count = payload.size
         tournament_data = TournamentCreate(
@@ -1625,6 +1633,7 @@ async def preview_tournament_report(request: Request, report_data: TournamentRep
 @router.post("/tournaments/report/apply")
 async def apply_tournament_report(request: Request, report_data: TournamentReport):
     """Apply tournament match winner report"""
+    reject_voice_write(request)
     try:
         # Validate scope header
         require_scope(request, "state")
@@ -1774,6 +1783,7 @@ async def generate_tournament_stream(request: Request, tournament_req: Tournamen
     - Fairness scoring
     - Large tournament batching (64+ players)
     """
+    reject_voice_write(request)
     try:
         service = get_tournament_service()
         config = get_tournament_config()
@@ -1880,6 +1890,7 @@ async def submit_match_result(request: Request, match_data: MatchSubmitRequest):
     - Telemetry logging (structlog JSONL)
     - Tournament completion detection
     """
+    reject_voice_write(request)
     try:
         config = get_tournament_config()
 
@@ -1975,6 +1986,7 @@ async def archive_tournament_route(request: Request, tournament_id: str):
     """
     Archive completed tournament (set active=False).
     """
+    reject_voice_write(request)
     try:
         config = get_tournament_config()
 
@@ -2850,6 +2862,7 @@ async def create_initials_mapping(request: Request, payload: InitialsMappingCrea
     Links arcade initials (e.g., "DAD") to a player profile so Sam
     can recognize the same player across different games.
     """
+    reject_voice_write(request)
     try:
         from ..services.scorekeeper.sam_enhanced import InitialsMappingService
         
@@ -2923,6 +2936,7 @@ async def resolve_initials(
 @router.delete("/sam/initials/{mapping_id}")
 async def delete_initials_mapping(request: Request, mapping_id: str):
     """Delete an initials mapping."""
+    reject_voice_write(request)
     try:
         from ..services.scorekeeper.sam_enhanced import InitialsMappingService
         
@@ -2982,6 +2996,7 @@ async def hide_score(request: Request, payload: HideScoreRequest):
     
     The score is not deleted, just marked as hidden with a reason.
     """
+    reject_voice_write(request)
     try:
         from ..services.scorekeeper.sam_enhanced import HiddenScoresService
         
@@ -3014,6 +3029,7 @@ async def hide_score(request: Request, payload: HideScoreRequest):
 @router.delete("/sam/hidden-scores/{score_id}")
 async def unhide_score(request: Request, score_id: str):
     """Unhide a previously hidden score."""
+    reject_voice_write(request)
     try:
         from ..services.scorekeeper.sam_enhanced import HiddenScoresService
         
@@ -3065,6 +3081,7 @@ async def list_households(request: Request):
 @router.post("/sam/households")
 async def create_household(request: Request, payload: HouseholdCreate):
     """Create a new household."""
+    reject_voice_write(request)
     try:
         from ..services.scorekeeper.sam_enhanced import HouseholdService
         
@@ -3147,6 +3164,7 @@ async def add_household_member(
     payload: HouseholdMemberAdd
 ):
     """Add a member to a household."""
+    reject_voice_write(request)
     try:
         from ..services.scorekeeper.sam_enhanced import HouseholdService
         
@@ -3189,6 +3207,7 @@ async def remove_household_member(
     profile_id: str
 ):
     """Remove a member from a household."""
+    reject_voice_write(request)
     try:
         from ..services.scorekeeper.sam_enhanced import HouseholdService
         

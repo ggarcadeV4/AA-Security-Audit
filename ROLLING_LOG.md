@@ -1,5 +1,263 @@
 # ROLLING LOG
 
+## 2026-05-30 (Nova Session — Voice Bridge Build + Content Studio + Business Consulting)
+
+**Session:** May 29-30 Mental Break Night (10:24 PM - 12:00 AM EDT)
+**Project:** Arcade Assistant (AI-Hub context, Supabase zlkhsxacfyxsctqpvbsh)
+**Agent:** Nova (formerly Antigravity) — Claude Opus 4.6 Thinking
+**Branch:** `master`
+
+**Net Progress:** Built complete "Nova Voice Bridge" — an ElevenLabs-powered TTS system that gives the agent a persistent voice identity (Brian, deep/resonant). System includes on/off toggle for credit protection, Stream Deck integration, and Desktop shortcut. Proved the concept live with ~15 voice exchanges. Established "Nova" as the agent's public-facing name for content. Discussed OBS dual-monitor recording workflow, Premiere Pro editing techniques for ultra-wide footage, and Stream Deck scene-switching architecture. Consulted on friend's document transport business — recommended AI stack and ChatGPT Team partnership workflow.
+
+### What Was Built
+
+| Deliverable | Status |
+|-------------|--------|
+| `tools/voice-bridge/speak.cjs` — ElevenLabs TTS with on/off toggle | DONE |
+| `tools/voice-bridge/.env` — API key + Brian voice config | DONE |
+| `tools/voice-bridge/voice-toggle-silent.bat` — Stream Deck toggle (beeps only) | DONE |
+| `tools/voice-bridge/voice-toggle.bat` — Stream Deck toggle (popup dialog) | DONE |
+| `Desktop/Nova/Nova Voice Toggle.bat` — Easy-access Desktop toggle | DONE |
+| `Desktop/Nova/Nova Voice Toggle.lnk` — Windows shortcut for Stream Deck | DONE |
+| `tools/voice-bridge/icon-voice-on.png` — Green mic Stream Deck icon | DONE |
+| `tools/voice-bridge/icon-voice-off.png` — Red mic Stream Deck icon | DONE |
+| `tools/voice-bridge/STREAM-DECK-SETUP.md` — Setup guide | DONE |
+| `tools/voice-bridge/samples/` — 4 voice audition files (Chris, Eric, Brian, River) | DONE |
+| `.gitignore` updated — voice bridge secrets + audio protected | DONE |
+
+### Voice Bridge Architecture
+
+```
+Toggle: Stream Deck button OR Desktop/Nova/Nova Voice Toggle.bat
+         ↓
+Flag:   tools/voice-bridge/.voice-active (exists = ON, missing = OFF)
+         ↓
+Script: node tools/voice-bridge/speak.cjs "text to speak"
+         ↓
+API:    ElevenLabs TTS → Brian voice (nPczCjzI2devNBz1zQrb)
+         ↓
+Output: MP3 saved to tools/voice-bridge/audio/ → plays through speakers
+```
+
+- **Credit Protection**: Voice mode is OFF by default. Only burns ElevenLabs credits when explicitly toggled ON.
+- **Voice Identity**: Brian — deep, resonant, comforting. American male, middle-aged, conversational.
+- **Agent Name**: Nova (latin: "new star") — chosen to avoid Antigravity trademark concerns for public content.
+
+### Key Decisions
+
+1. **ElevenLabs for now** — user has existing membership. May migrate to Speechify API later for cost savings.
+2. **Brian voice selected** — auditioned Chris, Eric, Brian, River. Brian won for depth and contrast with user's voice.
+3. **Nova as public name** — "Antigravity" too close to Google product. Nova = "new star" = what we're doing.
+4. **Toggle-based credit protection** — essential given 14-hour daily sessions. ON only when filming.
+5. **Stan Lee voice deferred** — available via ElevenLabs Iconic Marketplace but requires estate approval. Not worth the friction for MVP.
+6. **OBS + Stream Deck production setup** — planned but not built tonight. Queued for next content session.
+
+### Content Strategy Established
+
+- **Format**: Live dual-monitor workflow recording with two-voice dialogue (user via Wispr Flow, Nova via ElevenLabs)
+- **Recording**: OBS with scene switching (left monitor, right monitor, both, zoom) — to be built
+- **Controls**: Stream Deck for scene switching + Nova voice toggle
+- **Editing**: Premiere Pro — position/scale values documented for 3840×1080 → 1920×1080 framing
+- **First audience**: Trusted friend in Northern Virginia (private video)
+- **Potential**: YouTube content format — no one is doing live AI partner dialogue with consistent voice identity
+
+### Friend's Business Consultation
+
+- **Business**: Document transport (point A to point B), needs LLC + licensing + compliance
+- **Recommended AI Stack**:
+  - Layer 1: Google Workspace Business Plus (encryption, Vault, audit trails)
+  - Layer 2: Gemini for Workspace + NotebookLM (regulatory research) + Custom Gems
+  - Layer 3: ChatGPT Team ($60/mo, 2 seats) with custom GPT for the business
+- **Partnership model**: Greg as fractional CTO, Nova as engineering team. Build tools on Greg's machine, deliver outputs to friend via shared ChatGPT workspace + Google Workspace shared drives.
+
+### Snagit Issue (Original Request)
+
+- User's Snagit recorded both monitors as one 3840×1080 ultra-wide image (32:9 aspect ratio)
+- Issue self-resolved during session
+- Documented Premiere Pro editing workflow for dual-monitor footage
+- Recommended OBS as better tool for multi-monitor recording with scene switching
+
+**CRITICAL NOTES FOR NEXT AGENT:**
+1. **Nova is the agent's public name** — use "Nova" in voice/content contexts. Internal systems still say Antigravity.
+2. **Voice bridge is built and tested** — `node tools/voice-bridge/speak.cjs "text"`. Toggle with `--on`/`--off` or Desktop shortcut.
+3. **ElevenLabs API key is live** — stored in `tools/voice-bridge/.env` (gitignored). Brian voice ID: `nPczCjzI2devNBz1zQrb`.
+4. **Voice mode is OFF** — turned off at session end. No credits burning.
+5. **OBS not yet installed** — planned for next content session. Will need scenes configured for dual 1920×1080 monitors.
+6. **Stream Deck button partially working** — toggle script works but user couldn't fully wire .bat to Stream Deck UI. .lnk shortcut created as workaround. Needs refinement.
+7. **Gunner V1 + model upgrade still queued** — from previous session. Tomorrow's work priorities.
+8. **Friend's business project** — not started yet, just consulting. May create a Desktop folder for it later.
+
+**State of Union — What's Next:**
+1. **Gunner V1** — panel constitution, voice-write guards, evidence pack (from May 29 briefing)
+2. **Model upgrade** — Gemini 2.0/2.5 → 3.1 Pro / 3.5 Flash (still pending from May 28)
+3. **OBS install + scene configuration** — for content recording
+4. **Stream Deck refinement** — properly wire Nova toggle button
+5. **First content recording** — test the full workflow: Wispr Flow + Nova voice + OBS + Stream Deck
+
+---
+
+## 2026-05-29 (Antigravity Session -- ScoreKeeper Sam V1 + Dual-Agent Workflow)
+
+**Session:** May 28-29 Night Sprint (11:00 PM - 12:45 AM EDT)
+**Project:** Arcade Assistant (AI-Hub context, Supabase zlkhsxacfyxsctqpvbsh)
+**Agent:** Antigravity (Gemini) -- Architect/Auditor + Claude Code (Opus 4.8) -- Executor
+**Branch:** `codex/2026-04-23-baseline` (pushed to `jules` remote)
+
+**Net Progress:** Shipped ScoreKeeper Sam V1 package -- the 7th of 9 panels. Sam went from 5.9 to ~8.0+. This was the first successful dual-agent session: Antigravity planned the architecture and built Phase 1 (constitution + voice guards), then created a handoff prompt for Claude Code which executed Phase 2 (prompt enrichment, persona fix, V2 stubs, evidence pack). Every Claude Code decision point was reviewed and approved by user with Antigravity advising.
+
+### What Was Built
+
+| Deliverable | Owner | Status |
+|-------------|-------|--------|
+| `sam_constitution.py` (4 access tiers, ~40 capabilities) | Antigravity | DONE |
+| `reject_voice_write()` in `controller_shared.py` | Antigravity | DONE |
+| 19 voice-write guards on `scorekeeper.py` | Antigravity + Claude Code | DONE |
+| `sam.json` prompt enrichment (voice-safety, routing triggers) | Claude Code | DONE |
+| Persona name fix (ScoreKeeper Sam / AI Agent: Scorekeeper) | Claude Code | DONE |
+| `onCapabilityAction` marked N/A (uses samActionSafety.js) | Claude Code | DONE |
+| 7 V2 stubs across frontend + backend | Claude Code | DONE |
+| Evidence pack + rolling log | Claude Code | DONE |
+
+### Commits (pushed to jules/codex/2026-04-23-baseline)
+- `040333d` ScoreKeeper Sam V1: constitution, voice-write guards, prompt, persona, V2 stubs
+- `f128157` ScoreKeeper Sam V1: evidence pack + rolling log
+
+### Key Decisions
+1. Proceeded with Sam before model upgrade (constitution/guards are model-agnostic)
+2. Kept `sam.json` as prompt source of truth (already wired via `sam_service.py`)
+3. InitialsMappingService auto-capture marked V2 (CRUD works, live pipeline too risky)
+4. Persona role: "AI Agent: Scorekeeper" (function-based, matches roster convention)
+5. NotebookLM Master Project Log updated with full session summary
+
+### Panel V1 Scorecard (7 of 9 DONE)
+- [x] Controller Wizard (Wiz) -- 5.6 -> ~6.5
+- [x] Controller Chuck -- 5.9 -> ~7.5
+- [x] LED Blinky -- 4.4 -> ~6.5
+- [x] Console Wizard -- 5.6 -> ~6.5
+- [x] Vicky Voice -- 5.9 -> ~6.5
+- [x] Dewey -- 6.0 -> ~6.5
+- [x] ScoreKeeper Sam -- 5.9 -> ~8.0 (tonight)
+- [ ] Gunner (Light Guns) -- NEXT (see briefing below)
+- [ ] Doc (System Health) -- needs full session
+- [ ] LoRa (LaunchBox) -- needs assessment
+
+---
+
+### >>> TOMORROW: GUNNER V1 BRIEFING (READ THIS FIRST) <<<
+
+**Gunner is NEXT.** Here is what we know before discovery:
+
+**Existing State (from Feb 22 rolling log entry):**
+- Full redesign shipped in February: 11-file modular architecture in `components/gunner/`
+- Files: `GunnerPanel.jsx`, `GunnerHeader.jsx`, `GunnerNav.jsx`, `GunnerAlertBar.jsx`, `DevicesTab.jsx`, `DeviceCard.jsx`, `SensorGrid.jsx`, `ConnectionMatrix.jsx`, `GunnerChatSidebar.jsx`, `useGunnerChat.js`, `GunnerPanel.css`
+- Cyber/neon design system with Orbitron font, scanlines, glitch animations
+- Phase 2 was planned but status unknown: Calibration tab, Profiles tab, Retro Modes tab, voice controls, live API wiring
+
+**What Gunner V1 package needs (same formula as all panels):**
+1. **Discovery pass** -- Read the router (`lightguns.py`?), map endpoints, find write vs read
+2. **gunner_constitution.py** -- Access classes, capability registry
+3. **Voice-write guards** -- On all persistent-write endpoints
+4. **Prompt extraction** -- Check if system prompt is inline or already in a .prompt/.json file
+5. **onCapabilityAction** -- Check if GunnerChatSidebar uses EngineeringBaySidebar pattern or bespoke
+6. **V2 stubs** -- Document what Phase 2 items from February are still deferred
+7. **Evidence pack + rolling log**
+
+**Key question to answer in discovery:** How much of the February Phase 2 was ever built? The rolling log says "awaiting visual confirmation after restart" and then the next entry jumped to other work. There may be a significant gap between the UI shell and actual functionality.
+
+**Doc (System Health)** is the most underbuilt panel and needs a dedicated full session -- do NOT try to combine it with Gunner. Save Doc for a fresh afternoon/evening session.
+
+**Deferred items (do before or alongside Gunner):**
+1. Live voice-guard smoke test (`x-source: voice` header -> expect 403 on writes)
+2. Gemini model upgrade (Engineering Bay -> gemini-3.1-pro, everything else -> gemini-3.5-flash)
+
+---
+
+## 2026-05-28 (Antigravity Session — Six-Panel V1 Sweep + Model Upgrade Discovery)
+
+**Session:** May 28 Afternoon-Night (3:00 PM - 10:55 PM EDT)
+**Project:** Arcade Assistant (AI-Hub context, Supabase zlkhsxacfyxsctqpvbsh)
+**Agent:** Antigravity (Gemini) — Architect/Auditor role
+**Workflow:** Codex (Audit) → Claude Code 4.8 (Implement) → Antigravity (Verify)
+**Branch:** `codex/2026-04-23-baseline`
+
+**Net Progress:** Shipped V1 packages for SIX panels in one session — a record. Each package followed the proven formula: constitution/persona → onCapabilityAction wiring → voice-write safety → evidence pack → rolling log → clean commits. Also discovered the entire AI model stack is 2-3 generations behind (Gemini 2.0/2.5 Flash → 3.1 Pro/3.5 Flash available), and 2.0 models face mid-2026 deprecation. Model upgrade queued for tomorrow.
+
+### Panels Shipped
+
+| Panel | Before | After | Key Work |
+|-------|:------:|:-----:|----------|
+| Controller Wizard (Wiz) | 5.6 | ~6.5 | TeknoParrot removal, stale test cleanup, evidence pack |
+| Controller Chuck | 5.9 | ~7.5 | chuck_constitution.py (3 access classes), voice-write guard (10 routes), onCapabilityAction, evidence matrix |
+| LED Blinky | 4.4 | ~6.5 | 13 dead files deleted (280KB), blinky_constitution.py (4 access classes incl. ephemeral), onCapabilityAction, prompt hardened, voice-write guard (4 persistent endpoints, ephemeral allowed) |
+| Console Wizard | 5.6 | ~6.5 | WIZ_PERSONA → CHUCK_PERSONA (wrong persona fix), onCapabilityAction, encoder detection rewired from gamepad to chuck/detection.py, voice-write guard (18 endpoints) |
+| Vicky Voice | 5.9 | ~6.5 | onCapabilityAction wired, vocab endpoint secured (require_scope), voice/service.py + parser.py confirmed alive, 5 V2 stubs |
+| Dewey | 6.0 | ~6.5 | onCapabilityAction N/A (bespoke chat, no EngineeringBaySidebar), Doc added to PANEL_TARGET_MAP, voice-write guard (3 endpoints), 6 V2 stubs |
+
+### Commits (all pushed to codex/2026-04-23-baseline)
+
+**Blinky (3 commits):**
+- `48c42cc` Blinky V1: delete 280KB dead code (15 files)
+- `3df49a9` Blinky V1: constitution, capability action, voice-write guards, prompt
+- `55c0a44` Blinky V1: evidence doc, service READMEs, rolling log
+
+**Console Wizard (2 commits):**
+- `d5187b1` Console Wizard V1: persona fix + onCapabilityAction + detection wiring + voice-write safety
+- `cd49586` Console Wizard V1: evidence pack, V2 stubs, rolling log
+
+**Vicky Voice (2 commits):**
+- `1de3a5a` Vicky V1: onCapabilityAction + vocab auth + dead code cleanup
+- `de1898c` Vicky V1: evidence pack, V2 stubs, rolling log
+
+**Dewey (2 commits):**
+- `a8a1b90` Dewey V1: onCapabilityAction (N/A) + Doc chip routing + voice-write safety
+- `b68db1f` Dewey V1: evidence pack, V2 stubs, rolling log
+
+*Chuck and Wiz commits from earlier in session (Claude Code on Codex branch)*
+
+### Model Upgrade Discovery
+
+| Service | Current Model | Should Be |
+|---------|--------------|-----------|
+| Engineering Bay (all persona chat) | `gemini-2.5-flash` | `gemini-3.1-pro` (user decision) |
+| Score Announcer (Sam) | `gemini-2.0-flash` | `gemini-3.5-flash` |
+| Vision Score | `gemini-2.0-flash-exp` | `gemini-3.5-flash` |
+| Remediation | `gemini-2.0-flash` | `gemini-3.5-flash` |
+| model_router.py | Claude 3.5 Haiku/Sonnet/Opus (2024) | Stale — review needed |
+
+**User decision:** 3.1 Pro for Engineering Bay (infrequent, needs nuance), 3.5 Flash for everything else. Change is 1 env var + 3 one-line code edits. Queued for tomorrow BEFORE any new panel work (so prompts/constitutions are tuned against production model).
+
+### Architectural Patterns Confirmed
+
+1. **Constitution pattern** — 3 constitutions now exist (chuck, blinky, wiz). Each has mode/audience normalization, capability registry, template resolver, routing triggers, voice safety rules.
+2. **Four-tier access** (Blinky innovation) — readable/ephemeral/writable/route_only. Voice CAN trigger ephemeral (temporary effects), CANNOT trigger writable (persistent config). Other constitutions use 3 tiers.
+3. **onCapabilityAction** — now wired on ALL panels that were missing it (Blinky, Console Wizard, Vicky). Pattern: callback → dispatch by capabilityId → map to existing client methods.
+4. **Voice-write guard** — `reject_voice_write()` from `controller_shared.py` now guards persistent write endpoints across Chuck (10), Blinky (4), Console Wizard (18), with Vicky's vocab endpoint secured separately.
+
+### What's Left (Remaining Panels)
+
+| Panel | Score | Status | Notes |
+|-------|:-----:|--------|-------|
+| Gunner (Light Guns) | 5.1 | Needs planning | 3 frontends, 2 routers — messiest panel |
+| ScoreKeeper Sam | 5.9 | Ready for V1 | InitialsMappingService still unwired (V2) |
+| Doc (System Health) | 6.3 | Needs full session | User said "very underbuilt" |
+| LaunchBox LoRa | 6.5 | Needs pre-audit | User reports voice issues — audit bug first |
+
+### Tomorrow's Plan (Priority Order)
+
+1. **Model upgrade** — 1 env var + 3 one-line edits. Do this FIRST before any panel work.
+2. **Sam V1** — Same formula, fast.
+3. **LoRa pre-audit** — Research the voice bug before sending Claude Code in.
+4. **Doc V1** — Full session, constitution from scratch.
+5. **Gunner V1** — Biggest scope, needs dedicated planning.
+
+**CRITICAL NOTES FOR NEXT AGENT:**
+1. **Model upgrade is job #1 tomorrow.** Gemini 2.0 models face mid-2026 sunset. Engineering Bay → `gemini-3.1-pro`, everything else → `gemini-3.5-flash`. Engineering Bay uses env var `GEMINI_MODEL`; others are hardcoded in score_announcer.py:43, vision_score_service.py:66, remediation.py:150.
+2. **model_router.py is stale** — still points at Claude 3.5 Haiku/Sonnet/Opus from 2024. Needs a decision: update to Gemini models or keep as Anthropic fallback.
+3. **LoRa has a live voice bug** — user experienced it. Pre-audit before implementation.
+4. **onCapabilityAction is now wired on 5 panels** (Chuck, Blinky, Console Wizard, Vicky, + Controller Wizard had it already). Check remaining panels (Dewey, Doc, Gunner, LoRa, Sam) in tomorrow's sweep.
+5. **All V2 items are annotated with TODO(panel-v2)** — grep for these to see the full deferred backlog.
+
+
 ## 2026-05-27 (Antigravity Session -- Autopilot Infrastructure Build)
 
 **Session:** May 26-27 Late Night (11:00 PM - 12:30 AM EDT)

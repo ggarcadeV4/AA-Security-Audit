@@ -159,6 +159,14 @@ htmlcov/
 coverage.xml
 
 # ---------------------------
+# Voice Bridge (ElevenLabs TTS)
+# ---------------------------
+tools/voice-bridge/.env
+tools/voice-bridge/.voice-active
+tools/voice-bridge/audio/
+tools/voice-bridge/samples/
+
+# ---------------------------
 # Brain/Agent Working Files
 # ---------------------------
 .gemini/

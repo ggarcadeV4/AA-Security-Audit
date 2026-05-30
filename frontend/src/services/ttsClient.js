@@ -18,6 +18,59 @@ let lastSpokenText = ''
 let lastSpokenAtMs = 0
 
 /**
+ * TTS Circuit Breaker — prevents repeated ElevenLabs calls after consecutive failures.
+ *
+ * State machine: CLOSED → OPEN → HALF_OPEN → CLOSED
+ *   CLOSED:    Normal operation; all TTS calls go to ElevenLabs.
+ *   OPEN:      ElevenLabs is bypassed; all calls use browser speechSynthesis.
+ *   HALF_OPEN: One probe request is sent to ElevenLabs to test recovery.
+ *
+ * Trips to OPEN after 3 consecutive failures (429, empty blob, network error).
+ * Recovers via HALF_OPEN probe after a cooldown (60s initial, 2x backoff, 5min max).
+ */
+const ttsCircuitBreaker = {
+  state: 'CLOSED',
+  failureCount: 0,
+  lastFailureAt: 0,
+  cooldownMs: 60_000,
+  maxCooldownMs: 300_000,
+  threshold: 3,
+
+  shouldBypass() {
+    if (this.state === 'CLOSED') return false
+    if (this.state === 'OPEN') {
+      if (Date.now() - this.lastFailureAt > this.cooldownMs) {
+        this.state = 'HALF_OPEN'
+        console.log('[TTS] Circuit HALF_OPEN — sending probe request to ElevenLabs')
+        return false
+      }
+      return true
+    }
+    // HALF_OPEN: allow the probe
+    return false
+  },
+
+  recordSuccess() {
+    if (this.state !== 'CLOSED') {
+      console.log('[TTS] Circuit breaker RESET — ElevenLabs recovered')
+    }
+    this.state = 'CLOSED'
+    this.failureCount = 0
+    this.cooldownMs = 60_000
+  },
+
+  recordFailure() {
+    this.failureCount++
+    this.lastFailureAt = Date.now()
+    if (this.failureCount >= this.threshold || this.state === 'HALF_OPEN') {
+      this.state = 'OPEN'
+      this.cooldownMs = Math.min(this.cooldownMs * 2, this.maxCooldownMs)
+      console.warn(`[TTS] Circuit OPEN — bypassing ElevenLabs for ${this.cooldownMs / 1000}s`)
+    }
+  }
+}
+
+/**
  * Signal speaking mode to backend (fire-and-forget, non-blocking)
  * @param {boolean} enabled - true when speaking starts, false when done
  */
@@ -193,6 +246,15 @@ export async function speak(text, options = {}) {
   })
 
   try {
+    // Circuit breaker: skip ElevenLabs entirely when circuit is OPEN
+    if (ttsCircuitBreaker.shouldBypass()) {
+      console.log('[TTS] Circuit breaker OPEN — using browser speech directly')
+      return speakWithBrowserVoice(speechText, {
+        voice_profile: voice_profile || voice_id,
+        maxDurationMs
+      })
+    }
+
     console.log('[TTS] Sending request to:', TTS_ENDPOINT)
     const response = await fetch(TTS_ENDPOINT, {
       method: 'POST',
@@ -212,6 +274,7 @@ export async function speak(text, options = {}) {
 
     if (response.status === 501) {
       console.warn('[TTS] TTS not configured; falling back to browser speech if available')
+      ttsCircuitBreaker.recordFailure()
       return speakWithBrowserVoice(speechText, {
         voice_profile: voice_profile || voice_id,
         maxDurationMs
@@ -219,14 +282,19 @@ export async function speak(text, options = {}) {
     }
 
     if (response.status === 429) {
-      const data = await response.json()
+      const data = await response.json().catch(() => ({}))
       console.warn('[TTS] Daily quota exceeded:', data)
-      return
+      ttsCircuitBreaker.recordFailure()
+      return speakWithBrowserVoice(speechText, {
+        voice_profile: voice_profile || voice_id,
+        maxDurationMs
+      })
     }
 
     if (!response.ok) {
       const error = await response.json().catch(() => ({ message: 'Unknown error' }))
       console.error('[TTS] Error:', error)
+      ttsCircuitBreaker.recordFailure()
       return speakWithBrowserVoice(speechText, {
         voice_profile: voice_profile || voice_id,
         maxDurationMs
@@ -238,7 +306,11 @@ export async function speak(text, options = {}) {
 
     if (audioBlob.size === 0) {
       console.error('[TTS] Audio blob is empty (0 bytes)')
-      return
+      ttsCircuitBreaker.recordFailure()
+      return speakWithBrowserVoice(speechText, {
+        voice_profile: voice_profile || voice_id,
+        maxDurationMs
+      })
     }
 
     const audioUrl = URL.createObjectURL(audioBlob)
@@ -299,6 +371,7 @@ export async function speak(text, options = {}) {
 
       audio.onended = () => {
         console.log('[TTS] Audio playback completed')
+        ttsCircuitBreaker.recordSuccess()
         settle('resolve')
       }
 
@@ -312,6 +385,7 @@ export async function speak(text, options = {}) {
           MEDIA_ERR_DECODE: audio.error?.code === 3,
           MEDIA_ERR_SRC_NOT_SUPPORTED: audio.error?.code === 4
         })
+        ttsCircuitBreaker.recordFailure()
         settle('reject', new Error('Audio playback failed'))
       }
 
@@ -349,6 +423,7 @@ export async function speak(text, options = {}) {
 
   } catch (error) {
     console.error('[TTS] Request error:', error)
+    ttsCircuitBreaker.recordFailure()
     const fallback = speakWithBrowserVoice(speechText, {
       voice_profile: options.voice_profile || options.voice_id,
       maxDurationMs

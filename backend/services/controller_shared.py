@@ -42,6 +42,26 @@ def require_device_id(request: Request) -> str:
     return device_id
 
 
+def reject_voice_write(request: Request) -> None:
+    """Block persistent writes when the request was triggered by voice input.
+
+    Convention: the frontend sets ``x-source: voice`` on any request that
+    originated from a speech-recognition transcript.  Read-only and ephemeral
+    endpoints should NOT call this guard; only persistent-write endpoints
+    (score submit, tournament create, config patch, etc.) must be protected.
+
+    Raises:
+        HTTPException 403 if the request carries ``x-source: voice``.
+    """
+    source = (request.headers.get("x-source") or "").strip().lower()
+    if source == "voice":
+        raise HTTPException(
+            status_code=403,
+            detail="Voice-triggered writes are not permitted on this endpoint. "
+            "Use the panel UI to perform this action.",
+        )
+
+
 def ensure_controller_panel(panel: Optional[str]) -> None:
     if not panel:
         raise HTTPException(status_code=400, detail="Missing x-panel header.")

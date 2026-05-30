@@ -67,6 +67,7 @@ import requests
 from pydantic import BaseModel, Field
 import shutil
 from starlette.datastructures import MutableHeaders
+from backend.services.audit_log import append as audit_log_append
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/launchbox", tags=["launchbox"])
