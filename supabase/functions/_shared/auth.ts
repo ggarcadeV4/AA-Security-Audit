@@ -36,8 +36,60 @@ export async function authenticateRequest(req: Request): Promise<AuthResult> {
     return { authenticated: false, deviceId: null, userId: null, error: "Supabase not configured" };
   }
 
-  // Strategy 1: JWT auth via Authorization header
+  // Strategy 0: Supabase-issued API key (new opaque format or legacy JWT)
+  //
+  // The gateway sends a Supabase key as a Bearer token. After key migration,
+  // SUPABASE_SERVICE_ROLE_KEY may still hold the legacy JWT. The new keys
+  // are in SUPABASE_SECRET_KEYS (auto-injected JSON dictionary). We check
+  // the new dict first, then fall back to the legacy JWT path for backward
+  // compatibility during transition.
   const authHeader = req.headers.get("authorization");
+  if (authHeader?.startsWith("Bearer ")) {
+    const token = authHeader.replace("Bearer ", "");
+
+    // 0a: New-format secret key — exact match against Supabase-injected values.
+    // SUPABASE_SECRET_KEYS is a JSON dictionary keyed by key name, e.g.:
+    //   {"default":"sb_secret_...","mykey":"sb_secret_..."}
+    // Any match authenticates as service_role (all secret keys carry that role).
+    const secretKeysJson = Deno.env.get("SUPABASE_SECRET_KEYS");
+    if (secretKeysJson) {
+      try {
+        const secretKeys: Record<string, string> = JSON.parse(secretKeysJson);
+        const isValidSecretKey = Object.values(secretKeys).some(
+          (key) => key === token
+        );
+        if (isValidSecretKey) {
+          const deviceId = req.headers.get("x-device-id") || null;
+          return { authenticated: true, deviceId, userId: "service_role", error: null };
+        }
+      } catch {
+        // SUPABASE_SECRET_KEYS was not valid JSON — log and continue
+        console.warn("[auth] Failed to parse SUPABASE_SECRET_KEYS");
+      }
+    }
+
+    // 0b: Legacy JWT format — decode payload and check Supabase claims.
+    // Accepts service_role only. Preserved during transition; becomes dead
+    // code after legacy key revocation and can be removed in a later cleanup.
+    try {
+      const payloadB64 = token.split(".")[1];
+      if (payloadB64) {
+        const payload = JSON.parse(atob(payloadB64));
+        const isSupabaseServiceKey = (
+          payload.iss === "supabase" &&
+          payload.role === "service_role"
+        );
+        if (isSupabaseServiceKey) {
+          const deviceId = req.headers.get("x-device-id") || null;
+          return { authenticated: true, deviceId, userId: "service_role", error: null };
+        }
+      }
+    } catch {
+      // Not a valid JWT — fall through to Strategy 1
+    }
+  }
+
+  // Strategy 1: User JWT auth via Authorization header
   if (authHeader?.startsWith("Bearer ")) {
     const token = authHeader.replace("Bearer ", "");
     const supabase = createClient(supabaseUrl, supabaseAnonKey, {
